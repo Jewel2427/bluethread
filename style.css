@@ -282,3 +282,4 @@ tbody tr:hover { background: rgba(45, 91, 255, 0.06); }
 .hero { padding-bottom: 120px; }
 .hero-proof { margin-top: 30px; }
 .hero-proof > div { max-width: 170px; line-height: 1.45; }
+.story p strong { color: var(--cyan); font-weight: 600; }
