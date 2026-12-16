@@ -8,7 +8,7 @@ The name comes from Numbers 15:38: a single cord of blue tied on each tassel, a 
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero, workflows by audience, latest posts, prompt of the week, "pick the right tool" table, the BlueThread story, newsletter |
+| `index.html` | Home: hero, workflows by audience, latest posts, prompt of the week, "pick the right tool" table, the BlueThread story, contact |
 | `prompts.html` | Prompt library with audience filters, search, and copy buttons |
 | `ai-inbox-routine.html` | Sample tutorial: the article template for future posts |
 | `style.css` | All styles (deep navy, tekhelet blue `#2D5BFF`, cyan `#38D6FF`) |
@@ -30,4 +30,4 @@ python -m http.server 8000
 
 ## To do
 
-- Connect the newsletter form to an email service (it only shows a thank-you message for now).
+- Add a newsletter later (removed for now; the form code in main.js is unused until then).
