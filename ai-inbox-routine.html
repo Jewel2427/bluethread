@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turn a Messy Inbox into a 15-Minute Daily AI Routine | BlueThread</title>
+  <meta name="description" content="A simple AI-assisted system for small businesses to sort, draft, and clear the inbox every morning.">
+  <meta name="theme-color" content="#050B1A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="index.html" aria-label="BlueThread home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D5BFF"/><stop offset="1" stop-color="#38D6FF"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="url(#lg)" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Blue<b>Thread</b></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="index.html#tutorials">Tutorials</a>
+        <a href="prompts.html">Prompts</a>
+        <a href="index.html#compare">Comparisons</a>
+        <a href="index.html#workflows">Workflows</a>
+        <a href="index.html#story">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="index.html#signup">Get the weekly thread</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <p class="crumbs"><a href="index.html">Home</a> / <a href="index.html#tutorials">Tutorials</a> / Inbox routine</p>
+      <h1>Turn a messy inbox into a 15-minute daily routine</h1>
+      <div class="meta"><span class="chip chip-tut">tutorial</span><span class="chip">for small business</span><span>8 min read</span></div>
+
+      <div class="card tldr">
+        <h2>In short</h2>
+        <ul>
+          <li>Sort first, write second: 3 folders do most of the work.</li>
+          <li>Save your common answers once, so AI drafts replies in <em>your</em> voice and policies.</li>
+          <li>You always read and send the final reply yourself.</li>
+        </ul>
+      </div>
+
+      <nav class="card toc" aria-label="On this page"><strong>On this page</strong>
+        <ol><li><a href="#step1">Set up 3 folders</a></li><li><a href="#step2">Write your "answer sheet"</a></li><li><a href="#step3">The daily 15 minutes</a></li><li><a href="#step4">The reply prompt</a></li><li><a href="#mistakes">Mistakes to avoid</a></li></ol>
+      </nav>
+
+      <p>If you run a small business, your inbox is probably part customer service, part sales, part paperwork. The goal isn't to let AI answer your email. It's to let AI do the first draft, so you spend your time on decisions instead of typing.</p>
+
+      <h2 id="step1">1. Set up 3 folders (or labels)</h2>
+      <p>Every email you get fits one of three buckets. Create them once in Gmail, Outlook, or whatever you use:</p>
+      <ul>
+        <li><strong>Reply</strong>: a customer or partner is waiting on you.</li>
+        <li><strong>Read later</strong>: newsletters, updates, nothing urgent.</li>
+        <li><strong>Done</strong>: receipts and confirmations you only need to keep.</li>
+      </ul>
+      <div class="callout">Tip: most email apps can sort newsletters and receipts automatically with a filter. Set that up once and your "Reply" folder shrinks right away.</div>
+
+      <h2 id="step2">2. Write your "answer sheet" (once)</h2>
+      <p>AI gives vague answers when it doesn't know your business. Fix that with a short note you can paste in every time. Include:</p>
+      <ol>
+        <li>Your business name and what you sell.</li>
+        <li>Your top 5 questions and how you usually answer them (shipping, returns, pricing, hours, booking).</li>
+        <li>Your tone in a few words, like "warm, short, no jargon."</li>
+        <li>Anything AI should <em>never</em> promise, like refunds outside your policy.</li>
+      </ol>
+
+      <h2 id="step3">3. The daily 15 minutes</h2>
+      <h3>Minutes 1 to 3: Sort</h3>
+      <p>Move everything into the 3 folders. Don't answer anything yet.</p>
+      <h3>Minutes 4 to 12: Draft and review</h3>
+      <p>For each email in "Reply," paste it into your chat assistant with your answer sheet and the prompt below. Read the draft, fix anything that's off, and send.</p>
+      <h3>Minutes 13 to 15: Close the loop</h3>
+      <p>Anything that needs a real decision gets a quick "Thanks, I'll get back to you by Friday" and a reminder on your calendar.</p>
+
+      <h2 id="step4">4. The reply prompt</h2>
+      <div class="card prompt-card">
+        <div class="prompt-top"><span class="chip chip-prompt">prompt · any chat assistant</span><button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="#inbox-prompt">Copy prompt</button></div>
+        <pre class="prompt-text" id="inbox-prompt">You answer emails for <mark>[business name]</mark>. Here is our answer sheet:
+<mark>[paste answer sheet]</mark>
+
+Customer email:
+<mark>[paste email]</mark>
+
+Write a warm, clear reply under 120 words. Only promise what the answer sheet allows.
+If the answer sheet doesn't cover it, say I'll follow up personally.</pre>
+      </div>
+
+      <h2 id="mistakes">Mistakes to avoid</h2>
+      <ul>
+        <li><strong>Sending without reading.</strong> AI can sound confident and still be wrong. You're the final check.</li>
+        <li><strong>Pasting private details you don't need to.</strong> Leave out card numbers, passwords, and anything sensitive.</li>
+        <li><strong>Skipping the answer sheet.</strong> It's the difference between "generic support bot" and "sounds like you."</li>
+      </ul>
+
+      <div class="card next-up">
+        <div><span class="eyebrow">Next thread</span><p style="margin:6px 0 0">Get 10 more copy-ready prompts for customers, listings, and social posts.</p></div>
+        <a class="btn btn-primary" href="prompts.html#business">Open small business prompts</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="#2D5BFF" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="#38D6FF" stroke-width="2.2" stroke-linecap="round"/></svg><span>Blue<b>Thread</b></span></a>
+          <p>Practical AI tutorials, prompt guides, and tool comparisons for jobs, creators, and small businesses.</p>
+        </div>
+        <div><h4>Learn</h4><ul><li><a href="index.html#tutorials">Tutorials</a></li><li><a href="prompts.html">Prompt library</a></li><li><a href="index.html#compare">Comparisons</a></li></ul></div>
+        <div><h4>For</h4><ul><li><a href="index.html#workflows" data-go-aud="jobs">Your job</a></li><li><a href="index.html#workflows" data-go-aud="creators">Creators</a></li><li><a href="index.html#workflows" data-go-aud="business">Small business</a></li></ul></div>
+        <div><h4>BlueThread</h4><ul><li><a href="index.html#story">Why the name</a></li><li><a href="index.html#signup">Newsletter</a></li></ul></div>
+      </div>
+      <div class="foot-bottom"><span>© <span class="year">2026</span> BlueThread. Built to help, not to hype.</span><span>Woven with a single thread of blue.</span></div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=1"></script>
+</body>
+</html>
