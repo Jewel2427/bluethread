@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BlueThread | AI Tools &amp; Workflows That Actually Get Work Done</title>
-  <meta name="description" content="Practical AI tutorials, copy-ready prompt guides, and honest comparisons of AI tools for specific jobs, creators, and small businesses.">
+  <meta name="description" content="Practical AI tutorials, step-by-step workflows, and honest comparisons of AI tools for specific jobs, creators, and small businesses.">
   <meta name="theme-color" content="#050B1A">
   <meta property="og:title" content="BlueThread | AI Tools & Workflows">
-  <meta property="og:description" content="Practical tutorials, prompt guides, and AI tool comparisons for real jobs, creators, and small businesses.">
+  <meta property="og:description" content="Practical tutorials, workflows, and AI tool comparisons for real jobs, creators, and small businesses.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,6 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="index.html#tutorials">Tutorials</a>
-        <a href="prompts.html">Prompts</a>
         <a href="index.html#compare">Comparisons</a>
         <a href="index.html#workflows">Workflows</a>
         <a href="index.html#story">About</a>
@@ -48,21 +47,15 @@
         <div>
           <span class="eyebrow">AI tools &amp; workflows</span>
           <h1>AI tools, woven into <span class="thread-word">real work.</span></h1>
-          <p class="lead">Practical tutorials, copy-ready prompts, and honest tool comparisons for your job, your content, and your small business. No hype. Just the steps that save you hours.</p>
-          <form class="finder" id="finder" role="search" action="prompts.html">
-            <span aria-hidden="true">/</span>
-            <label class="sr-only" for="finder-q">Find a workflow or prompt</label>
-            <input id="finder-q" name="q" type="search" autocomplete="off" placeholder="Find a workflow for…">
-            <button class="btn btn-primary btn-sm" type="submit">Search</button>
-          </form>
+          <p class="lead">Practical tutorials, step-by-step workflows, and honest tool comparisons for your job, your content, and your small business. No hype. Just the steps that save you hours.</p>
           <div class="hero-actions">
             <a class="btn btn-ghost" href="#workflows">Browse workflows</a>
-            <a class="btn btn-ghost" href="prompts.html">Open the prompt library &rarr;</a>
+            <a class="btn btn-ghost" href="ai-inbox-routine.html">Read a sample tutorial &rarr;</a>
           </div>
           <div class="hero-proof">
             <div><strong>3 audiences</strong>jobs, creators, small biz</div>
             <div><strong>Step-by-step</strong>tutorials to follow today</div>
-            <div><strong>Copy &amp; go</strong>prompts with blanks to fill</div>
+            <div><strong>Honest</strong>tool comparisons</div>
           </div>
         </div>
 
@@ -111,12 +104,6 @@
             <p>Click-by-click guides for one real task at a time: inbox cleanup, meeting notes, product listings, lesson plans.</p>
             <a href="ai-inbox-routine.html">Read a sample tutorial &rarr;</a>
           </article>
-          <article class="card pillar reveal">
-            <div class="ico"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div>
-            <h3>Prompt guides</h3>
-            <p>Copy-ready prompts with the blanks marked. Fill them in, paste, and get a useful first draft instead of a generic one.</p>
-            <a href="prompts.html">Open the prompt library &rarr;</a>
-          </article>
           <article class="card pillar reveal" id="compare-pillar">
             <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h4M15 7h4"/><path d="m3 14 3-7 3 7a3 3 0 0 1-6 0zM15 14l3-7 3 7a3 3 0 0 1-6 0z"/></svg></div>
             <h3>Honest comparisons</h3>
@@ -138,37 +125,11 @@
           <div class="filters" id="post-filters" aria-label="Filter posts">
             <button type="button" aria-pressed="true" data-type="all">All</button>
             <button type="button" aria-pressed="false" data-type="tutorial">Tutorials</button>
-            <button type="button" aria-pressed="false" data-type="prompt">Prompts</button>
             <button type="button" aria-pressed="false" data-type="comparison">Comparisons</button>
             <button type="button" aria-pressed="false" data-type="workflow">Workflows</button>
           </div>
         </div>
         <div class="posts" id="posts" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- ===== Prompt of the week ===== -->
-    <section class="sec" id="prompt-week">
-      <div class="wrap potw">
-        <div class="reveal">
-          <span class="eyebrow">Prompt of the week</span>
-          <h2>The "explain it back" prompt</h2>
-          <p>Before AI writes anything for you, make it repeat your task back in its own words. You catch misunderstandings in 10 seconds instead of after a full draft.</p>
-          <a href="prompts.html" class="btn btn-ghost" style="margin-top:8px">More prompts like this &rarr;</a>
-        </div>
-        <article class="card prompt-card reveal">
-          <div class="prompt-top">
-            <span class="chip chip-prompt">prompt · any chat assistant</span>
-            <button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="#potw-text">Copy prompt</button>
-          </div>
-          <pre class="prompt-text" id="potw-text">I need help with <mark>[task]</mark> for <mark>[who it's for]</mark>.
-Before you start, explain back to me in 3 bullet points:
-1. What you think the goal is
-2. What a great result looks like
-3. Any information you're missing
-Then wait for my "go" before writing anything.</pre>
-          <p class="prompt-note">Works best for emails, proposals, and anything you'll send to a real person.</p>
-        </article>
       </div>
     </section>
 
@@ -258,9 +219,9 @@ Then wait for my "go" before writing anything.</pre>
       <div class="foot-grid">
         <div>
           <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="#2D5BFF" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="#38D6FF" stroke-width="2.2" stroke-linecap="round"/></svg><span>Blue<b>Thread</b></span></a>
-          <p>Practical AI tutorials, prompt guides, and tool comparisons for jobs, creators, and small businesses.</p>
+          <p>Practical AI tutorials, workflows, and tool comparisons for jobs, creators, and small businesses.</p>
         </div>
-        <div><h4>Learn</h4><ul><li><a href="index.html#tutorials">Tutorials</a></li><li><a href="prompts.html">Prompt library</a></li><li><a href="index.html#compare">Comparisons</a></li></ul></div>
+        <div><h4>Learn</h4><ul><li><a href="index.html#tutorials">Tutorials</a></li><li><a href="index.html#compare">Comparisons</a></li></ul></div>
         <div><h4>For</h4><ul><li><a href="index.html#workflows" data-go-aud="jobs">Your job</a></li><li><a href="index.html#workflows" data-go-aud="creators">Creators</a></li><li><a href="index.html#workflows" data-go-aud="business">Small business</a></li></ul></div>
         <div><h4>BlueThread</h4><ul><li><a href="index.html#story">Why the name</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
       </div>
@@ -268,6 +229,6 @@ Then wait for my "go" before writing anything.</pre>
     </div>
   </footer>
 
-  <script src="main.js?v=1"></script>
+  <script src="main.js?v=2"></script>
 </body>
 </html>

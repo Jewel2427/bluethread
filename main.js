@@ -1,4 +1,4 @@
-/* BlueThread: menu, audience tabs, posts, prompt library, copy buttons, newsletter, reveal. */
+/* BlueThread: menu, audience tabs, posts, copy buttons, newsletter, reveal. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -26,30 +26,15 @@
 
   var POSTS = [
     { type: 'tutorial', aud: 'business', title: 'Turn a messy inbox into a 15-minute daily routine', text: 'A simple AI-assisted system to sort, draft, and clear your inbox every morning.', read: '8 min', href: 'ai-inbox-routine.html' },
-    { type: 'prompt', aud: 'creators', title: 'Prompts for YouTube scripts that don’t sound robotic', text: 'Voice-matching prompts for hooks, outlines, and full drafts.', read: '6 min', href: 'prompts.html?q=script' },
     { type: 'comparison', aud: 'business', title: 'Chat assistants compared for small business writing', text: 'We give each assistant the same 5 real business writing tasks and score the results.', read: '12 min', soon: true },
     { type: 'workflow', aud: 'jobs', title: 'Meeting notes to action items: a no-code workflow', text: 'From recording to a task list with owners and dates, without copy-pasting.', read: '7 min', soon: true },
     { type: 'tutorial', aud: 'jobs', title: 'Write a stronger resume with AI (without stretching the truth)', text: 'Match your real experience to the job post, line by line.', read: '9 min', soon: true },
     { type: 'comparison', aud: 'creators', title: 'Picking an AI image tool for product photos & thumbnails', text: 'Accuracy, editing control, and usage rights, side by side.', read: '10 min', soon: true },
     { type: 'workflow', aud: 'creators', title: 'Repurpose one video into a week of content', text: 'Clips, captions, a carousel, and an email from a single recording.', read: '8 min', soon: true },
-    { type: 'prompt', aud: 'business', title: 'Customer service prompts that stay on-policy', text: 'Reply prompts that use your actual policies and a warm tone.', read: '5 min', href: 'prompts.html?q=customer' }
   ];
   var TYPE_LABEL = { tutorial: 'tutorial', prompt: 'prompt guide', comparison: 'comparison', workflow: 'workflow' };
   var TYPE_CHIP = { tutorial: 'chip-tut', prompt: 'chip-prompt', comparison: 'chip-cmp', workflow: 'chip-flow' };
   var AUD_LABEL = { jobs: 'for your job', creators: 'for creators', business: 'for small business' };
-
-  var PROMPTS = [
-    { aud: 'jobs', title: 'Explain it back first', use: 'Any task you’ll send to a real person', text: 'I need help with [task] for [who it\'s for].\nBefore you start, explain back to me in 3 bullet points:\n1. What you think the goal is\n2. What a great result looks like\n3. Any information you\'re missing\nThen wait for my "go" before writing anything.' },
-    { aud: 'jobs', title: 'Meeting notes to action items', use: 'After any meeting', text: 'Here are my raw meeting notes:\n[paste notes]\n\nTurn them into:\n- A 3-sentence summary\n- Decisions made\n- Action items as a table: task | owner | due date\nIf an owner or date is unclear, write "?" instead of guessing.' },
-    { aud: 'jobs', title: 'Weekly status report', use: 'Updates for your manager', text: 'Write a short weekly status update for [manager / team].\nMy notes: [paste notes]\nFormat: Wins (max 3), Blockers (with what I need), Next week (max 3).\nKeep it under 150 words, plain and confident. No buzzwords.' },
-    { aud: 'jobs', title: 'Mock interview coach', use: 'Interview prep', text: 'Act as the hiring manager for this role:\n[paste job post]\nAsk me one interview question at a time. After each answer, give me:\n- What was strong\n- One thing to improve\n- A better version of my answer using only facts I gave you.' },
-    { aud: 'creators', title: 'Teach it your voice', use: 'Scripts, captions, newsletters', text: 'Here are 3 things I\'ve written:\n[paste samples]\n\nDescribe my writing voice in 5 bullet points (tone, sentence length, words I use, humor, how I open and close).\nThen write a [script / caption / email] about [topic] in that voice.' },
-    { aud: 'creators', title: 'YouTube script outline', use: 'Video scripts', text: 'Create an outline for a [length]-minute video about [topic] for [audience].\nInclude: a hook in the first 10 seconds, 3 to 5 main beats, one story or example per beat, and a call to action that feels natural.\nDon\'t write the full script yet.' },
-    { aud: 'creators', title: '20 title angles', use: 'Titles & thumbnails', text: 'Give me 20 video title ideas for: [topic].\nMix these angles: curiosity, a number, a mistake to avoid, a before/after, a strong opinion.\nUnder 60 characters each. Then pick your top 3 and explain why in one line each.' },
-    { aud: 'business', title: 'On-policy customer reply', use: 'Customer emails & DMs', text: 'You answer emails for [business name]. Our policies:\n[paste policies]\n\nCustomer message:\n[paste message]\n\nWrite a warm, clear reply under 120 words. Only promise what the policies allow. If the policy doesn\'t cover it, say I\'ll follow up personally.' },
-    { aud: 'business', title: 'Product listing writer', use: 'Online shop listings', text: 'Write a product listing for [product].\nFacts: [size, material, price, who it\'s for, what makes it different]\nGive me: a title under 70 characters, a 3-sentence description, 5 benefit bullets, and 3 FAQs with answers.\nUse only the facts above.' },
-    { aud: 'business', title: 'A month of social posts', use: 'Content planning', text: 'I run [business] for [customers]. Plan 12 social posts for next month.\nMix: 4 helpful tips, 3 behind-the-scenes, 3 customer stories (leave [blanks] for real details), 2 offers.\nFor each: a hook, the post (under 80 words), and a suggested photo.' }
-  ];
 
   /* ---------- nav menu ---------- */
   var mb = $('.menu-btn'), nl = $('#nav-links');
@@ -131,34 +116,6 @@
   }
   $$('#post-filters button').forEach(function (b) { b.addEventListener('click', function () { showPosts(b.dataset.type); }); });
   showPosts('all');
-
-  /* ---------- prompt library ---------- */
-  var lib = $('#prompt-lib');
-  if (lib) {
-    var q = $('#prompt-q'), aud = 'all';
-    var params = new URLSearchParams(location.search);
-    if (params.get('q')) q.value = params.get('q');
-    var hashAud = location.hash.replace('#', '');
-    if (FLOWS[hashAud]) aud = hashAud;
-    function mark(t) { return esc(t).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>'); }
-    var renderLib = function () {
-      $$('#prompt-filters button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.aud === aud)); });
-      var term = q.value.trim().toLowerCase();
-      var list = PROMPTS.filter(function (p) {
-        return (aud === 'all' || p.aud === aud) && (!term || (p.title + ' ' + p.use + ' ' + p.text).toLowerCase().indexOf(term) > -1);
-      });
-      $('#prompt-count').textContent = list.length + (list.length === 1 ? ' prompt' : ' prompts');
-      lib.innerHTML = list.length ? list.map(function (p, n) {
-        return '<article class="card prompt-card"><div class="prompt-top"><div><span class="chip chip-prompt">' + AUD_LABEL[p.aud] + '</span>' +
-          '<h3 style="margin-top:10px">' + esc(p.title) + '</h3></div>' +
-          '<button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="#pr-' + n + '">Copy prompt</button></div>' +
-          '<pre class="prompt-text" id="pr-' + n + '">' + mark(p.text) + '</pre><p class="prompt-note">Use it for: ' + esc(p.use) + '. Replace the <mark style="background:rgba(56,214,255,.16);color:#38D6FF;border-radius:4px;padding:0 3px">[blanks]</mark> first.</p></article>';
-      }).join('') : '<p class="empty">No prompts match "' + esc(q.value) + '". Try a simpler word like "email" or "video".</p>';
-    };
-    q.addEventListener('input', renderLib);
-    $$('#prompt-filters button').forEach(function (b) { b.addEventListener('click', function () { aud = b.dataset.aud; renderLib(); }); });
-    renderLib();
-  }
 
   /* ---------- copy buttons (works for cards added later too) ---------- */
   document.addEventListener('click', function (e) {
