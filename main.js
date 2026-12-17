@@ -1,4 +1,4 @@
-/* BlueThread: menu, audience tabs, posts, copy buttons, newsletter, reveal. */
+/* BlueThread Studio: menu, audience tabs, posts, copy buttons, newsletter, reveal. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };

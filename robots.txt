@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bluethread-studio.vercel.app/sitemap.xml

@@ -1,4 +1,6 @@
-# BlueThread
+# BlueThread Studio
+
+Live: https://bluethread-studio.vercel.app
 
 **AI tools & workflows that actually get work done.** Practical tutorials, step-by-step workflows, and honest comparisons of AI tools for specific jobs, creators, and small businesses.
 
@@ -8,7 +10,7 @@ The name comes from Numbers 15:38: a single cord of blue tied on each tassel, a 
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero, workflows by audience, latest posts, "pick the right tool" table, the BlueThread story, contact |
+| `index.html` | Home: hero, workflows by audience, latest posts, "pick the right tool" table, the BlueThread Studio story, contact |
 | `ai-inbox-routine.html` | Sample tutorial: the article template for future posts |
 | `style.css` | All styles (deep navy, tekhelet blue `#2D5BFF`, cyan `#38D6FF`) |
 | `main.js` | Workflows and posts data + all interactions |
