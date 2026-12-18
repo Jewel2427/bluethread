@@ -314,13 +314,14 @@ tbody tr:hover { background: rgba(45, 91, 255, 0.06); }
 
 /* ---------- About: ad banner + Contact us form ---------- */
 .ad-slot { padding: 8px 0 0; }
-.ad { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border: 1px dashed rgba(122, 150, 214, 0.35); border-radius: 14px; background: rgba(10, 21, 48, 0.55); color: var(--ink); transition: border-color .2s, background .2s; }
-.ad:hover { text-decoration: none; border-color: var(--cyan); background: rgba(14, 29, 64, 0.8); }
-.ad-tag { flex: none; padding: 2px 8px; border: 1px solid rgba(234, 241, 255, 0.35); border-radius: 5px; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
-.ad-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.ad-body strong { font: 600 15px var(--display); }
-.ad-body span { font-size: 13px; color: var(--ink-3); }
-.ad-cta { flex: none; font-weight: 600; font-size: 14px; color: var(--cyan); white-space: nowrap; }
+.ad { position: relative; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 22px 64px; overflow: hidden; border-radius: 18px; color: #fff; background: linear-gradient(110deg, #1B3FBF 0%, #2D5BFF 45%, #38D6FF 100%); box-shadow: 0 18px 40px -22px rgba(56, 214, 255, 0.75); transition: transform .2s, box-shadow .2s; }
+.ad::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 26px); pointer-events: none; }
+.ad:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 22px 46px -20px rgba(56, 214, 255, 0.9); }
+.ad-tag { position: absolute; top: 8px; right: 10px; padding: 1px 6px; border-radius: 4px; font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); background: rgba(5, 11, 26, 0.35); }
+.ad-text { position: relative; font: 700 clamp(19px, 2.4vw, 26px)/1.2 var(--display); letter-spacing: -.01em; text-align: center; }
+.ad-go { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.ad-go svg { width: 20px; height: 20px; fill: none; stroke: #1B3FBF; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ad:hover .ad-go { transform: translateX(3px); }
 
 .contact-us { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: start; padding: 40px 44px; }
 .contact-intro h2 { margin: 10px 0 12px; font: 700 clamp(26px, 3.4vw, 36px)/1.12 var(--display); letter-spacing: -.02em; }
@@ -351,8 +352,7 @@ tbody tr:hover { background: rgba(45, 91, 255, 0.06); }
   .compose-row { gap: 10px; }
   .compose-to { padding: 4px 10px; font-size: 13.5px; white-space: nowrap; overflow-wrap: normal; }
   .compose-to svg { display: none; }
-  .ad { flex-wrap: wrap; gap: 8px 12px; }
-  .ad-body { flex-basis: calc(100% - 60px); }
-  .ad-cta { margin-left: auto; }
+  .ad { padding: 22px 20px 20px; gap: 12px; }
+  .ad-go { width: 34px; height: 34px; }
 }
 
