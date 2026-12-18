@@ -26,6 +26,7 @@
 
   // type: blog | tutorial | howto | case. Add new posts at the TOP (newest first).
   var POSTS = [
+    { type: 'howto', aud: 'beginners', title: 'How to write better AI prompts: a beginner’s guide', text: 'Turn vague questions into clear, structured instructions, with a 5-part prompt structure and real examples.', read: '10 min', href: 'how-to-write-better-ai-prompts.html' },
     { type: 'tutorial', aud: 'business', title: 'Turn a messy inbox into a 15-minute daily routine', text: 'A simple AI-assisted system to sort, draft, and clear your inbox every morning.', read: '8 min', href: 'ai-inbox-routine.html' },
     { type: 'blog', aud: 'business', title: 'Chat assistants compared for small business writing', text: 'We give each assistant the same 5 real business writing tasks and score the results.', read: '12 min', soon: true },
     { type: 'howto', aud: 'jobs', title: 'How to turn meeting notes into action items', text: 'From recording to a task list with owners and dates, without copy-pasting.', read: '7 min', soon: true },
@@ -37,7 +38,7 @@
   ];
   var TYPE_LABEL = { blog: 'blog', tutorial: 'tutorial', howto: 'how-to guide', case: 'case study' };
   var TYPE_CHIP = { blog: 'chip-cmp', tutorial: 'chip-tut', howto: 'chip-flow', case: 'chip-case' };
-  var AUD_LABEL = { jobs: 'for your job', creators: 'for creators', business: 'for small business' };
+  var AUD_LABEL = { jobs: 'for your job', creators: 'for creators', business: 'for small business', beginners: 'for beginners' };
 
   /* ---------- nav menu ---------- */
   var mb = $('.menu-btn'), nl = $('#nav-links');

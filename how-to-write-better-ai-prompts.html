@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Write Better AI Prompts: A Beginner's Guide</title>
+  <meta name="description" content="Learn how to write better AI prompts with simple examples. Discover prompt structure, practical techniques, and ways to get more useful AI responses.">
+  <meta name="keywords" content="AI prompt, AI prompt examples, what is an AI prompt, how to learn AI prompt engineering, how to prompt AI to write like a human">
+  <meta name="author" content="Jewel Gepana">
+  <meta name="theme-color" content="#050B1A">
+  <meta property="og:title" content="How to Write Better AI Prompts: A Beginner's Guide">
+  <meta property="og:description" content="Learn how to write better AI prompts with simple examples. Discover prompt structure, practical techniques, and ways to get more useful AI responses.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BlueThread Studio">
+  <meta property="og:url" content="https://bluethread-studio.vercel.app/how-to-write-better-ai-prompts.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bluethread-studio.vercel.app/how-to-write-better-ai-prompts.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How to Write Better AI Prompts: A Beginner's Guide","description":"Learn how to write better AI prompts with simple examples. Discover prompt structure, practical techniques, and ways to get more useful AI responses.","url":"https://bluethread-studio.vercel.app/how-to-write-better-ai-prompts.html","mainEntityOfPage":"https://bluethread-studio.vercel.app/how-to-write-better-ai-prompts.html","datePublished":"2026-12-19","dateModified":"2026-12-19","keywords":"AI prompt, AI prompt examples, what is an AI prompt, how to learn AI prompt engineering, how to prompt AI to write like a human","articleSection":"How-to guides","author":{"@type":"Person","name":"Jewel Gepana","url":"https://gepana-portfolio-seo.vercel.app/"},"publisher":{"@type":"Organization","name":"BlueThread Studio","url":"https://bluethread-studio.vercel.app/"},"inLanguage":"en"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is an example of a good AI prompt?","acceptedAnswer":{"@type":"Answer","text":"A good AI prompt clearly communicates the task, audience, context, and expected result. For example: \"Act as a science teacher. Explain artificial intelligence to a beginner using simple English. Include three everyday examples and summarize the explanation in five bullet points.\""}},
+    {"@type":"Question","name":"Do I need coding skills to learn prompt engineering?","acceptedAnswer":{"@type":"Answer","text":"No. Basic prompt engineering does not require programming knowledge. Anyone can start by learning how to write clear instructions and refine AI responses. Programming becomes more relevant when working with AI APIs, custom applications, and automated systems."}},
+    {"@type":"Question","name":"Does a longer AI prompt produce better results?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. A longer prompt can provide useful context and detailed requirements, but unnecessary instructions can make it harder to identify the main task. Focus on providing relevant information rather than simply increasing the number of words."}},
+    {"@type":"Question","name":"Can I use the same prompt for ChatGPT, Claude, and Gemini?","acceptedAnswer":{"@type":"Answer","text":"You can often reuse the same basic prompt across different AI tools. However, their models and capabilities differ, so you may need to adjust your instructions to achieve the desired results."}},
+    {"@type":"Question","name":"How can I make AI responses more accurate?","acceptedAnswer":{"@type":"Answer","text":"Provide relevant context, define the task clearly, and ask the AI to distinguish verified information from assumptions. For important subjects, independently verify factual claims using credible sources. A detailed prompt alone cannot guarantee accuracy."}},
+    {"@type":"Question","name":"What is the difference between an AI prompt and prompt engineering?","acceptedAnswer":{"@type":"Answer","text":"An AI prompt is the actual instruction or input given to an AI system. Prompt engineering is the broader process of designing, testing, and improving those instructions to achieve better results."}}
+  ]}
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="index.html" aria-label="BlueThread Studio home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D5BFF"/><stop offset="1" stop-color="#38D6FF"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="url(#lg)" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Blue<b>Thread</b> <i>Studio</i></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+        <a href="about.html">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="about.html#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>How to write better AI prompts: a beginner's guide</h1>
+      <div class="meta"><span class="chip chip-flow">how-to guide</span><span class="chip">for beginners</span><span>10 min read</span></div>
+
+      <p>Artificial intelligence can explain complicated subjects, summarize lengthy documents, help with assignments, draft emails, and generate ideas in seconds. But there is one thing that often determines how useful its responses will be: the instructions you give it.</p>
+      <p>Imagine asking an AI tool, <q>What is AI?</q></p>
+      <p>You might receive a technically correct explanation, but it could be too complicated, too brief, or simply unsuitable for what you need.</p>
+      <p>Now imagine asking:</p>
+      <blockquote class="pull">"Explain what artificial intelligence is to a beginner. Use simple English, include three everyday examples, and keep the explanation under 200 words."</blockquote>
+      <p>The subject has not changed, but the instructions have. As a result, the second request gives the AI a much clearer understanding of what you expect.</p>
+      <p>This is the foundation of writing better AI prompts.</p>
+      <p>Whether you are a student researching a topic, a teacher preparing learning materials, or an employee trying to finish a task, learning how to communicate effectively with AI can make your experience more productive.</p>
+      <p>In this guide, you will learn what an AI prompt is, how to structure one, which techniques to use, and how to improve your results through practical examples.</p>
+
+      <nav class="card toc" aria-label="On this page"><strong>On this page</strong>
+        <ol>
+          <li><a href="#what-is-an-ai-prompt">What is an AI prompt?</a></li>
+          <li><a href="#anatomy">The anatomy of a good AI prompt</a></li>
+          <li><a href="#techniques">5 practical techniques</a></li>
+          <li><a href="#examples">AI prompt examples for everyday life</a></li>
+          <li><a href="#write-like-a-human">How to prompt AI to write like a human</a></li>
+          <li><a href="#mistakes">Common mistakes to avoid</a></li>
+          <li><a href="#learn">How to learn AI prompt engineering</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="what-is-an-ai-prompt">What is an AI prompt?</h2>
+      <p>An <strong>AI prompt</strong> is an instruction, question, or input provided to an artificial intelligence system to guide the response or action it generates.</p>
+      <p>It can be as simple as asking a question or as detailed as providing a set of instructions, background information, and output requirements.</p>
+      <p>For example:</p>
+      <ul>
+        <li>"What is artificial intelligence?"</li>
+        <li>"Summarize this article in five bullet points."</li>
+        <li>"Explain photosynthesis to a 10-year-old."</li>
+        <li>"Write a professional email requesting a meeting."</li>
+      </ul>
+      <p>Each of these is an AI prompt because it tells the system what you want it to do.</p>
+      <p>Prompts are not limited to text. Depending on the AI tool, you can also provide images, audio, documents, or other supported inputs.</p>
+
+      <h3>What is prompt engineering?</h3>
+      <p>Prompt engineering is the process of designing, testing, and refining instructions to guide an AI model toward a desired result.</p>
+      <p>It involves understanding what information the model needs, how to communicate the task clearly, and how to evaluate the response.</p>
+      <p>You do not need programming knowledge to start learning prompt engineering. Basic prompting can be practised through everyday conversations with tools such as ChatGPT, Claude, and Gemini.</p>
+      <p>However, more advanced applications may involve structured data, API instructions, system messages, and automated workflows.</p>
+
+      <h2 id="anatomy">The anatomy of a good AI prompt</h2>
+      <p>A useful prompt does not necessarily need to be long. It needs to communicate the right information.</p>
+      <p>One practical way to approach prompt writing is to divide your instructions into five elements:</p>
+
+      <h3>The 5-part prompt structure</h3>
+      <ol class="parts">
+        <li class="part"><span class="part-n">1</span><strong>Role</strong><span class="part-q">Who should the AI act as?</span><span class="part-ex">Act as a science teacher.</span></li>
+        <li class="part"><span class="part-n">2</span><strong>Task</strong><span class="part-q">What should the AI do?</span><span class="part-ex">Explain what artificial intelligence is.</span></li>
+        <li class="part"><span class="part-n">3</span><strong>Context</strong><span class="part-q">What background information does it need?</span><span class="part-ex">The reader has no previous knowledge of AI.</span></li>
+        <li class="part"><span class="part-n">4</span><strong>Constraints</strong><span class="part-q">What limitations or requirements should it follow?</span><span class="part-ex">Use simple English and avoid technical jargon.</span></li>
+        <li class="part"><span class="part-n">5</span><strong>Output format</strong><span class="part-q">How should the answer be presented?</span><span class="part-ex">Use three short paragraphs and two examples.</span></li>
+      </ol>
+      <p>These five elements are a practical framework, not a mandatory formula. Simple questions may only need a task, while more complicated requests benefit from additional context and constraints.</p>
+
+      <h3>Example: turning a basic question into a better prompt</h3>
+      <p>Consider the question: "What is AI?"</p>
+      <div class="ba">
+        <div class="card prompt-card ba-before">
+          <div class="prompt-top"><span class="chip">before · a basic prompt</span></div>
+          <pre class="prompt-text">What is AI?</pre>
+          <p class="prompt-note">This prompt is understandable, but it does not specify the reader's knowledge level, the desired depth, or the presentation style.</p>
+        </div>
+        <div class="card prompt-card ba-after">
+          <div class="prompt-top"><span class="chip chip-prompt">after · a structured prompt</span><button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="#structured-prompt">Copy prompt</button></div>
+          <pre class="prompt-text" id="structured-prompt"><mark>Role:</mark> Act as a friendly science teacher.
+<mark>Task:</mark> Explain what artificial intelligence (AI) is.
+<mark>Context:</mark> Your audience is a beginner who has never studied artificial intelligence.
+<mark>Instructions:</mark>
+- Use simple and easy-to-understand English.
+- Explain how AI works at a basic level.
+- Include three everyday examples of AI.
+- Avoid complicated technical terms.
+<mark>Output:</mark> Write a short explanation using clear paragraphs and bullet points.</pre>
+        </div>
+      </div>
+      <p>The second prompt gives the AI more direction. It establishes the audience, purpose, boundaries, and expected format.</p>
+      <p>The result is more likely to match what the reader needs.</p>
+
+      <h2 id="techniques">5 practical techniques for writing better AI prompts</h2>
+      <p>Once you understand the basic structure, you can use several prompting techniques to improve your results.</p>
+
+      <h3>1. Be clear and specific</h3>
+      <p>Avoid instructions that leave too much room for interpretation.</p>
+      <p>For example:</p>
+      <ul class="vs">
+        <li class="vs-bad"><span>Vague</span>"Explain AI."</li>
+        <li class="vs-good"><span>Better</span>"Explain artificial intelligence in simple English, using three everyday examples."</li>
+      </ul>
+      <p>The more clearly you describe the task, the easier it is for the AI to understand what you expect.</p>
+      <p>Instead of using subjective instructions such as "make it good" or "make it interesting," explain what those terms mean in your situation.</p>
+      <p>For example, replace "make it interesting" with "start with a relatable example, use short paragraphs, and include a practical application."</p>
+
+      <h3>2. Give the AI relevant context</h3>
+      <p>Context helps the AI understand the circumstances surrounding your request.</p>
+      <p>Consider asking:</p>
+      <ul class="vs">
+        <li class="vs-bad"><span>Some context</span>"Explain AI for my school assignment."</li>
+      </ul>
+      <p>This provides some information, but it leaves several details unanswered.</p>
+      <p>A more useful version would be:</p>
+      <ul class="vs">
+        <li class="vs-good"><span>Useful context</span>"I am a senior high school student preparing a short classroom presentation about artificial intelligence. Explain the concept in beginner-friendly language and include examples that students encounter in everyday life."</li>
+      </ul>
+      <p>The additional context helps the AI tailor its response to the intended audience and purpose.</p>
+
+      <h3>3. Define the expected output</h3>
+      <p>Do not leave the presentation of the answer entirely to chance when you already know what you need.</p>
+      <p>Specify the format, length, structure, and tone.</p>
+      <p>Examples:</p>
+      <ul>
+        <li>"Present the answer in a comparison table."</li>
+        <li>"Summarize the explanation in five bullet points."</li>
+        <li>"Write three short paragraphs."</li>
+        <li>"Use a professional but conversational tone."</li>
+        <li>"Create a numbered step-by-step guide."</li>
+      </ul>
+      <p>This is especially useful when preparing reports, presentations, emails, study notes, and other structured documents.</p>
+
+      <h3>4. Break complicated tasks into smaller steps</h3>
+      <p>When a request involves several different activities, breaking it into smaller tasks can make the process easier to manage and evaluate.</p>
+      <p>For example, instead of asking:</p>
+      <ul class="vs">
+        <li class="vs-bad"><span>Too broad</span>"Teach me everything about artificial intelligence."</li>
+      </ul>
+      <p>Try dividing the task:</p>
+      <ol>
+        <li>Explain what artificial intelligence is.</li>
+        <li>Describe the basic difference between AI and machine learning.</li>
+        <li>Give examples of AI applications in everyday life.</li>
+        <li>Explain the advantages and limitations of AI.</li>
+        <li>Summarize the most important concepts.</li>
+      </ol>
+      <p>You can also ask the AI to complete these steps one at a time.</p>
+      <p>This approach makes it easier to identify missing information and correct misunderstandings before moving forward.</p>
+
+      <h3>5. Refine your prompt through follow-up instructions</h3>
+      <p>Your first prompt does not need to produce the perfect answer.</p>
+      <p>Prompt engineering is an iterative process. You can review the response, identify what is missing, and provide additional instructions.</p>
+      <p>For example:</p>
+      <ol class="chain">
+        <li><span>Initial prompt</span>"Explain what artificial intelligence is."</li>
+        <li><span>Follow-up prompt</span>"Your explanation is too technical. Rewrite it using simple English that a beginner can understand."</li>
+        <li><span>Second follow-up</span>"Add examples of AI that people use when browsing the internet, watching videos, and using smartphones."</li>
+        <li><span>Final refinement</span>"Summarize everything into five key points that I can use for a classroom presentation."</li>
+      </ol>
+      <p>Instead of starting over, you guide the AI toward a more useful result through conversation.</p>
+
+      <h2 id="examples">AI prompt examples you can use in everyday life</h2>
+      <p>You do not need to be a developer or AI expert to benefit from better prompting.</p>
+      <p>Here are some practical AI prompt examples for common situations.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Situation</th><th scope="col">Example prompt</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Studying</strong></td><td>Explain artificial intelligence in simple English and give three examples.</td></tr>
+            <tr><td><strong>Teaching</strong></td><td>Create a beginner-friendly lesson about AI for high school students.</td></tr>
+            <tr><td><strong>Office work</strong></td><td>Explain AI to a new employee in a short, professional introduction.</td></tr>
+            <tr><td><strong>Research</strong></td><td>Summarize the main uses, benefits, and limitations of artificial intelligence.</td></tr>
+            <tr><td><strong>Writing</strong></td><td>Write a short educational article explaining AI to someone with no technical background.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You can adapt these examples to different subjects by changing the topic, audience, and output requirements.</p>
+
+      <h3 id="write-like-a-human">How to prompt AI to write like a human</h3>
+      <p>One common challenge when using AI for writing is getting responses that sound natural rather than repetitive or overly formal.</p>
+      <p>Simply asking AI to "write like a human" may not provide enough direction because natural writing means different things depending on the audience and purpose.</p>
+      <p>Instead, describe the writing characteristics you want.</p>
+      <p>For example:</p>
+      <div class="card prompt-card">
+        <div class="prompt-top"><span class="chip chip-prompt">prompt · natural writing style</span><button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="#human-prompt">Copy prompt</button></div>
+        <pre class="prompt-text" id="human-prompt">Explain artificial intelligence in a natural, conversational writing style.
+
+<mark>Use:</mark>
+- Clear and straightforward language.
+- Natural sentence variations.
+- Practical examples.
+- Smooth transitions between ideas.
+
+<mark>Avoid:</mark>
+- Repetitive expressions.
+- Unnecessary technical jargon.
+- Exaggerated claims.
+- Generic introductory statements.
+
+Make the explanation informative and easy for a beginner to follow.</pre>
+      </div>
+      <p>You can also provide a sample of your own writing and ask the AI to follow its tone and level of formality.</p>
+      <div class="callout">Remember that natural-sounding writing does not automatically mean accurate writing. Always review the content for factual errors, misleading statements, and unsupported claims.</div>
+
+      <h2 id="mistakes">Common AI prompt writing mistakes to avoid</h2>
+      <p>Even a well-designed prompt can produce an unsatisfactory response if important information is missing.</p>
+      <p>Here are some common mistakes to watch out for.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Common mistake</th><th scope="col">How to improve it</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Giving vague instructions</strong></td><td>Clearly describe the task and expected result.</td></tr>
+            <tr><td><strong>Providing insufficient context</strong></td><td>Explain the audience, purpose, and background.</td></tr>
+            <tr><td><strong>Requesting too many unrelated tasks</strong></td><td>Divide complex requests into manageable steps.</td></tr>
+            <tr><td><strong>Using unclear output requirements</strong></td><td>Specify the format, length, and structure.</td></tr>
+            <tr><td><strong>Accepting the first response</strong></td><td>Review the output and provide follow-up instructions.</td></tr>
+            <tr><td><strong>Assuming AI is always correct</strong></td><td>Verify important facts using reliable sources.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Another important consideration is privacy.</p>
+      <div class="callout callout-warn">Avoid including passwords, confidential business information, personal identification details, or sensitive documents in AI prompts unless you understand the tool's data handling and privacy settings and have appropriate authorization.</div>
+      <p>For professional and business applications, establish clear rules about what information employees can share with AI tools.</p>
+
+      <h2 id="learn">How to learn AI prompt engineering</h2>
+      <p>Learning how to write better prompts is largely a matter of practice.</p>
+      <p>You can begin with a free or accessible AI assistant and gradually experiment with different prompting techniques.</p>
+      <p>Here is a simple learning approach:</p>
+      <ol>
+        <li><strong>Start with everyday questions.</strong> Ask AI to explain familiar subjects, summarize information, or help with simple writing tasks.</li>
+        <li><strong>Experiment with prompt structures.</strong> Add roles, context, constraints, and output requirements.</li>
+        <li><strong>Compare different prompts.</strong> Observe how changing your instructions affects the responses.</li>
+        <li><strong>Practise follow-up prompting.</strong> Ask the AI to clarify, simplify, expand, or reorganize its answers.</li>
+        <li><strong>Verify important information.</strong> Compare factual claims against reliable sources instead of automatically trusting generated responses.</li>
+      </ol>
+      <p>As you become more comfortable, you can explore advanced techniques such as few-shot prompting, structured prompts, prompt chaining, and retrieval-augmented generation (RAG).</p>
+      <p>These techniques become particularly useful when building AI-powered applications and automated workflows.</p>
+
+      <h2 id="faq">Frequently asked questions about AI prompts</h2>
+      <div class="faq">
+        <details>
+          <summary>What is an example of a good AI prompt?</summary>
+          <p>A good AI prompt clearly communicates the task, audience, context, and expected result.</p>
+          <p>For example:</p>
+          <p>"Act as a science teacher. Explain artificial intelligence to a beginner using simple English. Include three everyday examples and summarize the explanation in five bullet points."</p>
+        </details>
+        <details>
+          <summary>Do I need coding skills to learn prompt engineering?</summary>
+          <p>No. Basic prompt engineering does not require programming knowledge. Anyone can start by learning how to write clear instructions and refine AI responses.</p>
+          <p>Programming becomes more relevant when working with AI APIs, custom applications, and automated systems.</p>
+        </details>
+        <details>
+          <summary>Does a longer AI prompt produce better results?</summary>
+          <p>Not necessarily. A longer prompt can provide useful context and detailed requirements, but unnecessary instructions can make it harder to identify the main task.</p>
+          <p>Focus on providing relevant information rather than simply increasing the number of words.</p>
+        </details>
+        <details>
+          <summary>Can I use the same prompt for ChatGPT, Claude, and Gemini?</summary>
+          <p>You can often reuse the same basic prompt across different AI tools. However, their models and capabilities differ, so you may need to adjust your instructions to achieve the desired results.</p>
+        </details>
+        <details>
+          <summary>How can I make AI responses more accurate?</summary>
+          <p>Provide relevant context, define the task clearly, and ask the AI to distinguish verified information from assumptions.</p>
+          <p>For important subjects, independently verify factual claims using credible sources. A detailed prompt alone cannot guarantee accuracy.</p>
+        </details>
+        <details>
+          <summary>What is the difference between an AI prompt and prompt engineering?</summary>
+          <p>An AI prompt is the actual instruction or input given to an AI system. Prompt engineering is the broader process of designing, testing, and improving those instructions to achieve better results.</p>
+        </details>
+      </div>
+
+      <h2 id="conclusion">Conclusion: better AI results start with better instructions</h2>
+      <p>Learning how to write better AI prompts is not about memorizing complicated formulas or finding a secret combination of words.</p>
+      <p>It is about communicating clearly.</p>
+      <p>When you tell an AI what you need, provide the right context, explain your expectations, and refine its responses, you give it a better opportunity to produce useful results.</p>
+      <p>Start with simple questions. Experiment with different instructions. Compare the responses. Most importantly, learn to evaluate the information AI provides rather than accepting every answer without question.</p>
+      <p>The more intentionally you communicate with AI, the more effectively you can use it in your studies, work, and everyday activities.</p>
+      <p class="signoff">At BlueThread, we believe understanding AI begins with knowing how to use it.</p>
+
+      <div class="card next-up">
+        <div><span class="eyebrow">Next thread</span><p style="margin:6px 0 0">Put your prompts to work with more step-by-step guides and tutorials.</p></div>
+        <a class="btn btn-primary" href="resources.html">Browse resources</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="#2D5BFF" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="#38D6FF" stroke-width="2.2" stroke-linecap="round"/></svg><span>Blue<b>Thread</b> <i>Studio</i></span></a>
+          <p>Practical AI tutorials, how-to guides, and case studies for jobs, creators, and small businesses.</p>
+        </div>
+        <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="resources.html">Resources</a></li><li><a href="about.html">About</a></li></ul></div>
+        <div><h4>Resources</h4><ul><li><a href="resources.html#blog">Blog</a></li><li><a href="resources.html#tutorial">Tutorials</a></li><li><a href="resources.html#howto">How-to guides</a></li><li><a href="resources.html#case">Case studies</a></li></ul></div>
+        <div><h4>BlueThread Studio</h4><ul><li><a href="about.html#story">Why the name</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="foot-bottom"><span>© <span class="year">2026</span> BlueThread Studio. Built to help, not to hype.</span><span>Woven with a single thread of blue.</span></div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=5"></script>
+</body>
+</html>
