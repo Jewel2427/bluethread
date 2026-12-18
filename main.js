@@ -1,4 +1,4 @@
-/* BlueThread Studio: menu, audience tabs, posts, copy buttons, newsletter, reveal. */
+/* BlueThread Studio: menu, audience tabs, resources list, copy buttons, reveal. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -24,16 +24,19 @@
     ]
   };
 
+  // type: blog | tutorial | howto | case. Add new posts at the TOP (newest first).
   var POSTS = [
     { type: 'tutorial', aud: 'business', title: 'Turn a messy inbox into a 15-minute daily routine', text: 'A simple AI-assisted system to sort, draft, and clear your inbox every morning.', read: '8 min', href: 'ai-inbox-routine.html' },
-    { type: 'comparison', aud: 'business', title: 'Chat assistants compared for small business writing', text: 'We give each assistant the same 5 real business writing tasks and score the results.', read: '12 min', soon: true },
-    { type: 'workflow', aud: 'jobs', title: 'Meeting notes to action items: a no-code workflow', text: 'From recording to a task list with owners and dates, without copy-pasting.', read: '7 min', soon: true },
+    { type: 'blog', aud: 'business', title: 'Chat assistants compared for small business writing', text: 'We give each assistant the same 5 real business writing tasks and score the results.', read: '12 min', soon: true },
+    { type: 'howto', aud: 'jobs', title: 'How to turn meeting notes into action items', text: 'From recording to a task list with owners and dates, without copy-pasting.', read: '7 min', soon: true },
+    { type: 'case', aud: 'business', title: 'Case study: a small shop’s customer-email workflow, before and after', text: 'How saved policies and one reply prompt changed a daily inbox routine.', read: '6 min', soon: true },
     { type: 'tutorial', aud: 'jobs', title: 'Write a stronger resume with AI (without stretching the truth)', text: 'Match your real experience to the job post, line by line.', read: '9 min', soon: true },
-    { type: 'comparison', aud: 'creators', title: 'Picking an AI image tool for product photos & thumbnails', text: 'Accuracy, editing control, and usage rights, side by side.', read: '10 min', soon: true },
-    { type: 'workflow', aud: 'creators', title: 'Repurpose one video into a week of content', text: 'Clips, captions, a carousel, and an email from a single recording.', read: '8 min', soon: true },
+    { type: 'blog', aud: 'creators', title: 'Picking an AI image tool for product photos & thumbnails', text: 'Accuracy, editing control, and usage rights, side by side.', read: '10 min', soon: true },
+    { type: 'howto', aud: 'creators', title: 'How to repurpose one video into a week of content', text: 'Clips, captions, a carousel, and an email from a single recording.', read: '8 min', soon: true },
+    { type: 'case', aud: 'creators', title: 'Case study: one creator’s weekly content system', text: 'What a single recording turned into, and the steps that made it repeatable.', read: '7 min', soon: true }
   ];
-  var TYPE_LABEL = { tutorial: 'tutorial', prompt: 'prompt guide', comparison: 'comparison', workflow: 'workflow' };
-  var TYPE_CHIP = { tutorial: 'chip-tut', prompt: 'chip-prompt', comparison: 'chip-cmp', workflow: 'chip-flow' };
+  var TYPE_LABEL = { blog: 'blog', tutorial: 'tutorial', howto: 'how-to guide', case: 'case study' };
+  var TYPE_CHIP = { blog: 'chip-cmp', tutorial: 'chip-tut', howto: 'chip-flow', case: 'chip-case' };
   var AUD_LABEL = { jobs: 'for your job', creators: 'for creators', business: 'for small business' };
 
   /* ---------- nav menu ---------- */
@@ -94,17 +97,23 @@
   /* ---------- posts ---------- */
   var postsBox = $('#posts');
   function art(type, n) { // small generated cover per post: woven threads
-    var hue = { tutorial: '#4C7BFF', prompt: '#38D6FF', comparison: '#8B7CFF', workflow: '#3BE3A5' }[type];
+    var hue = { blog: '#8B7CFF', tutorial: '#4C7BFF', howto: '#3BE3A5', case: '#38D6FF' }[type] || '#4C7BFF';
     var y1 = 30 + (n * 17) % 50, y2 = 60 + (n * 29) % 40;
     return '<svg viewBox="0 0 300 128" preserveAspectRatio="none" aria-hidden="true">' +
       '<path d="M-10 ' + y1 + ' C 80 ' + (y1 + 60) + ', 160 ' + (y2 - 50) + ', 310 ' + y2 + '" stroke="' + hue + '" stroke-width="3" fill="none"/>' +
       '<path d="M-10 ' + (y2 + 20) + ' C 90 ' + (y2 - 40) + ', 200 ' + (y1 + 70) + ', 310 ' + (y1 + 10) + '" stroke="#2D5BFF" stroke-opacity=".55" stroke-width="2" fill="none"/>' +
       '<path d="M-10 ' + (y1 + 40) + ' C 100 ' + (y1 + 10) + ', 190 ' + (y2 + 30) + ', 310 ' + (y2 - 20) + '" stroke="#EAF1FF" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="3 7" fill="none"/></svg>';
   }
+  var LIMIT = postsBox && postsBox.dataset.limit ? +postsBox.dataset.limit : 0;
+  var PLURAL = { all: ['resource', 'resources'], blog: ['blog post', 'blog posts'], tutorial: ['tutorial', 'tutorials'], howto: ['how-to guide', 'how-to guides'], case: ['case study', 'case studies'] };
   function showPosts(type) {
     if (!postsBox) return;
+    if (!PLURAL[type]) type = 'all';
     $$('#post-filters button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.type === type)); });
-    var list = POSTS.filter(function (p) { return type === 'all' || p.type === type; }).slice(0, 6);
+    var list = POSTS.filter(function (p) { return type === 'all' || p.type === type; });
+    if (LIMIT) list = list.slice(0, LIMIT);
+    var cnt = $('#post-count');
+    if (cnt) cnt.textContent = list.length + ' ' + PLURAL[type][list.length === 1 ? 0 : 1];
     postsBox.innerHTML = list.length ? list.map(function (p, n) {
       var inner = '<div class="post-art">' + art(p.type, n + p.title.length) + '</div>' +
         '<div><span class="chip ' + TYPE_CHIP[p.type] + '">' + TYPE_LABEL[p.type] + '</span> <span class="chip">' + AUD_LABEL[p.aud] + '</span></div>' +
@@ -114,8 +123,15 @@
         : '<a class="card post" href="' + esc(p.href) + '">' + inner + '</a>';
     }).join('') : '<p class="empty">Nothing here yet. New threads every week.</p>';
   }
-  $$('#post-filters button').forEach(function (b) { b.addEventListener('click', function () { showPosts(b.dataset.type); }); });
-  showPosts('all');
+  $$('#post-filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      showPosts(b.dataset.type);
+      if (history.replaceState) history.replaceState(null, '', b.dataset.type === 'all' ? location.pathname : '#' + b.dataset.type);
+    });
+  });
+  function fromHash() { showPosts((location.hash || '').replace('#', '') || 'all'); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 
   /* ---------- copy buttons (works for cards added later too) ---------- */
   document.addEventListener('click', function (e) {
@@ -130,16 +146,6 @@
     var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
     document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (err) { /* ignore */ } t.remove();
   }
-
-  /* ---------- newsletter (front-end only until an email service is connected) ---------- */
-  var sf = $('#signup-form');
-  if (sf) sf.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var input = $('#signup-email'), msg = $('#signup-msg');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) { msg.style.color = '#FF9DB0'; msg.textContent = 'Please enter a valid email address.'; input.focus(); return; }
-    msg.style.color = ''; msg.textContent = 'You’re on the list! Watch for the first thread soon.';
-    input.value = '';
-  });
 
   /* ---------- reveal on scroll ---------- */
   var rev = $$('.reveal');

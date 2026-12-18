@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BlueThread Studio | AI Tools &amp; Workflows That Actually Get Work Done</title>
-  <meta name="description" content="Practical AI tutorials, step-by-step workflows, and honest comparisons of AI tools for specific jobs, creators, and small businesses.">
+  <meta name="description" content="Practical AI tutorials, how-to guides, and case studies for specific jobs, creators, and small businesses.">
   <meta name="theme-color" content="#050B1A">
-  <meta property="og:title" content="BlueThread Studio | AI Tools & Workflows">
-  <meta property="og:description" content="Practical tutorials, workflows, and AI tool comparisons for real jobs, creators, and small businesses.">
+  <meta property="og:title" content="BlueThread Studio | AI Tools & Workflows That Actually Get Work Done">
+  <meta property="og:description" content="Practical AI tutorials, how-to guides, and case studies for specific jobs, creators, and small businesses.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BlueThread Studio">
   <meta property="og:url" content="https://bluethread-studio.vercel.app/">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,12 +37,11 @@
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
       <nav class="nav-links" id="nav-links" aria-label="Main">
-        <a href="index.html#tutorials">Tutorials</a>
-        <a href="index.html#compare">Comparisons</a>
-        <a href="index.html#workflows">Workflows</a>
-        <a href="index.html#story">About</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
       </nav>
-      <a class="btn btn-primary btn-sm nav-cta" href="index.html#contact">Get in touch</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="about.html#contact">Get in touch</a>
     </div>
   </header>
 
@@ -58,15 +57,15 @@
         <div>
           <span class="eyebrow">AI tools &amp; workflows</span>
           <h1>AI tools, woven into <span class="thread-word">real work.</span></h1>
-          <p class="lead">Practical tutorials, step-by-step workflows, and honest tool comparisons for your job, your content, and your small business. No hype. Just the steps that save you hours.</p>
+          <p class="lead">Practical tutorials, how-to guides, and real case studies for your job, your content, and your small business. No hype. Just the steps that save you hours.</p>
           <div class="hero-actions">
-            <a class="btn btn-ghost" href="#workflows">Browse workflows</a>
-            <a class="btn btn-ghost" href="ai-inbox-routine.html">Read a sample tutorial &rarr;</a>
+            <a class="btn btn-primary" href="resources.html">Explore resources</a>
+            <a class="btn btn-ghost" href="#workflows">Browse workflows &rarr;</a>
           </div>
           <div class="hero-proof">
             <div><strong>3 audiences</strong>jobs, creators, small biz</div>
             <div><strong>Step-by-step</strong>tutorials to follow today</div>
-            <div><strong>Honest</strong>tool comparisons</div>
+            <div><strong>Real results</strong>case studies, before &amp; after</div>
           </div>
         </div>
 
@@ -105,120 +104,73 @@
       </div>
     </section>
 
-    <!-- ===== Three pillars ===== -->
-    <section class="sec" id="tutorials" style="padding-top:20px">
+    <!-- ===== What you'll find ===== -->
+    <section class="sec" id="find" style="padding-top:20px">
       <div class="wrap">
-        <div class="pillars">
-          <article class="card pillar reveal">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow">Resources</span>
+            <h2>Four ways to learn.</h2>
+            <p>Read, follow along, or see it in action. Pick the format that fits your day.</p>
+          </div>
+          <a class="btn btn-ghost" href="resources.html">See all resources &rarr;</a>
+        </div>
+        <div class="pillars kinds">
+          <a class="card pillar kind-card reveal" href="resources.html#blog">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+            <h3>Blog</h3>
+            <p>Ideas, tool comparisons, and honest opinions on which AI tools are worth your time.</p>
+            <span class="kind-go">Browse blog &rarr;</span>
+          </a>
+          <a class="card pillar kind-card reveal" href="resources.html#tutorial">
             <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/><path d="M18 8h2v11a2 2 0 0 1-2 2"/></svg></div>
-            <h3>Practical tutorials</h3>
-            <p>Click-by-click guides for one real task at a time: inbox cleanup, meeting notes, product listings, lesson plans.</p>
-            <a href="ai-inbox-routine.html">Read a sample tutorial &rarr;</a>
-          </article>
-          <article class="card pillar reveal" id="compare-pillar">
-            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h4M15 7h4"/><path d="m3 14 3-7 3 7a3 3 0 0 1-6 0zM15 14l3-7 3 7a3 3 0 0 1-6 0z"/></svg></div>
-            <h3>Honest comparisons</h3>
-            <p>Which tool for which job, tested on the same task. What each one is good at, where it falls short, and what it costs you in time.</p>
-            <a href="#compare">See how we compare &rarr;</a>
-          </article>
+            <h3>Tutorials</h3>
+            <p>Click-by-click lessons for one real task at a time, from start to finish.</p>
+            <span class="kind-go">Browse tutorials &rarr;</span>
+          </a>
+          <a class="card pillar kind-card reveal" href="resources.html#howto">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg></div>
+            <h3>How-to guides</h3>
+            <p>Short, focused steps to get one job done fast, with the checks to do before you hit send.</p>
+            <span class="kind-go">Browse how-to guides &rarr;</span>
+          </a>
+          <a class="card pillar kind-card reveal" href="resources.html#case">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <h3>Case studies</h3>
+            <p>Real workflows, before and after: what changed, what it saved, and what we learned.</p>
+            <span class="kind-go">Browse case studies &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ===== Latest ===== -->
-    <section class="sec" id="latest">
+    <section class="sec" id="latest" style="padding-top:20px">
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
             <span class="eyebrow">Latest threads</span>
-            <h2>Fresh guides &amp; breakdowns</h2>
+            <h2>Fresh from the studio</h2>
           </div>
-          <div class="filters" id="post-filters" aria-label="Filter posts">
-            <button type="button" aria-pressed="true" data-type="all">All</button>
-            <button type="button" aria-pressed="false" data-type="tutorial">Tutorials</button>
-            <button type="button" aria-pressed="false" data-type="comparison">Comparisons</button>
-            <button type="button" aria-pressed="false" data-type="workflow">Workflows</button>
-          </div>
+          <a class="btn btn-ghost" href="resources.html">View all &rarr;</a>
         </div>
-        <div class="posts" id="posts" aria-live="polite"></div>
+        <div class="posts" id="posts" data-limit="3" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- ===== Pick by task ===== -->
-    <section class="sec" id="compare">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <span class="eyebrow">Comparisons</span>
-            <h2>Pick the right kind of tool</h2>
-            <p>Before comparing brands, know which <em>type</em> of AI tool fits the job. Our comparisons test tools of the same type on the same real task.</p>
-          </div>
-        </div>
-        <div class="table-wrap reveal">
-          <table>
-            <caption class="sr-only">Which type of AI tool fits which job</caption>
-            <thead><tr><th scope="col">Your task</th><th scope="col">Tool type</th><th scope="col">What to look for</th><th scope="col">Best for</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Write emails, posts &amp; proposals</strong></td><td>Chat assistant</td><td>Follows your tone, remembers instructions, handles long documents</td><td><span class="chip">jobs</span><span class="chip">business</span></td></tr>
-              <tr><td><strong>Turn meetings into action items</strong></td><td>Meeting note-taker</td><td>Speaker labels, clean summaries, exports to your task list</td><td><span class="chip">jobs</span></td></tr>
-              <tr><td><strong>Product photos &amp; thumbnails</strong></td><td>Image generator / editor</td><td>Keeps your product accurate, removes backgrounds, commercial-use rights</td><td><span class="chip">creators</span><span class="chip">business</span></td></tr>
-              <tr><td><strong>Cut long videos into short clips</strong></td><td>Video repurposing tool</td><td>Finds hooks, auto-captions, exports for each platform</td><td><span class="chip">creators</span></td></tr>
-              <tr><td><strong>Connect apps without code</strong></td><td>Automation platform</td><td>Triggers from your inbox or forms, AI steps, simple error alerts</td><td><span class="chip">business</span></td></tr>
-              <tr><td><strong>Research a topic fast</strong></td><td>AI search / research assistant</td><td>Shows its sources so you can check them, recent information</td><td><span class="chip">jobs</span><span class="chip">creators</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== The story ===== -->
-    <section class="sec" id="story">
-      <div class="wrap">
-        <div class="card story reveal">
-          <div>
-            <span class="eyebrow">Why "BlueThread"</span>
-            <h2>One blue thread that holds it all together.</h2>
-            <p>A single blue thread is small, but it's never forgotten. That's the lesson: <strong>small things, done daily, shape who you become.</strong></p>
-            <p>You don't need to know everything about AI, code, or freelancing today. You only need to learn one thing more than you knew yesterday. Technology will keep changing, but those who keep learning will always find their place in it.</p>
-            <blockquote class="verse">"…with a blue cord on each tassel."<cite>Numbers 15:38 (NIV)</cite></blockquote>
-          </div>
-          <svg class="tassel" viewBox="0 0 380 360" role="img" aria-label="A tassel tied with a single blue cord">
-            <defs>
-              <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38D6FF"/><stop offset="1" stop-color="#1B3FBF"/></linearGradient>
-              <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF1FF"/><stop offset="1" stop-color="#7486AE" stop-opacity=".5"/></linearGradient>
-            </defs>
-            <path d="M20 40 H360" stroke="#23345F" stroke-width="10" stroke-linecap="round"/>
-            <path d="M190 40 V78" stroke="url(#white)" stroke-width="5"/>
-            <rect x="166" y="70" width="48" height="34" rx="12" fill="#0E1D40" stroke="url(#blue)" stroke-width="3"/>
-            <path d="M170 82 H210 M170 92 H210" stroke="url(#blue)" stroke-width="3" stroke-linecap="round"/>
-            <g>
-              <path class="strand" d="M176 104 C 168 180, 150 250, 140 330" stroke="url(#white)" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <path class="strand" d="M184 104 C 180 190, 172 260, 168 336" stroke="url(#white)" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <path class="strand" d="M190 104 C 190 190, 192 262, 194 340" stroke="url(#blue)" stroke-width="6" fill="none" stroke-linecap="round"/>
-              <path class="strand" d="M197 104 C 202 190, 212 260, 220 336" stroke="url(#white)" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <path class="strand" d="M204 104 C 214 180, 232 250, 244 330" stroke="url(#white)" stroke-width="4" fill="none" stroke-linecap="round"/>
-            </g>
-            <circle cx="194" cy="340" r="5" fill="#38D6FF"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Contact ===== -->
-    <section class="sec" id="contact" style="padding-top:0">
+    <!-- ===== About teaser ===== -->
+    <section class="sec" id="about-teaser" style="padding-top:0">
       <div class="wrap">
         <div class="card contact reveal">
           <div>
-            <span class="eyebrow">Contact</span>
-            <h2>Let's build something together.</h2>
-            <p>Need help where to start? See my work and get in touch through my portfolio.</p>
+            <span class="eyebrow">About</span>
+            <h2>Small things, done daily.</h2>
+            <p>BlueThread Studio helps students, beginner freelancers, and small teams learn AI one practical step at a time.</p>
           </div>
-          <a class="contact-link" href="https://gepana-portfolio-seo.vercel.app/" target="_blank" rel="noopener">
-            <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-            <span class="contact-txt"><small>SEO portfolio</small><strong>gepana-portfolio-seo.vercel.app</strong></span>
-            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
-            <span class="sr-only">(opens in a new tab)</span>
-          </a>
+          <div class="teaser-actions">
+            <a class="btn btn-primary" href="about.html">Read our story</a>
+            <a class="btn btn-ghost" href="about.html#contact">Get in touch</a>
+          </div>
         </div>
       </div>
     </section>
@@ -230,16 +182,16 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="#2D5BFF" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="#38D6FF" stroke-width="2.2" stroke-linecap="round"/></svg><span>Blue<b>Thread</b> <i>Studio</i></span></a>
-          <p>Practical AI tutorials, workflows, and tool comparisons for jobs, creators, and small businesses.</p>
+          <p>Practical AI tutorials, how-to guides, and case studies for jobs, creators, and small businesses.</p>
         </div>
-        <div><h4>Learn</h4><ul><li><a href="index.html#tutorials">Tutorials</a></li><li><a href="index.html#compare">Comparisons</a></li></ul></div>
-        <div><h4>For</h4><ul><li><a href="index.html#workflows" data-go-aud="jobs">Your job</a></li><li><a href="index.html#workflows" data-go-aud="creators">Creators</a></li><li><a href="index.html#workflows" data-go-aud="business">Small business</a></li></ul></div>
-        <div><h4>BlueThread Studio</h4><ul><li><a href="index.html#story">Why the name</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+        <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="resources.html">Resources</a></li><li><a href="about.html">About</a></li></ul></div>
+        <div><h4>Resources</h4><ul><li><a href="resources.html#blog">Blog</a></li><li><a href="resources.html#tutorial">Tutorials</a></li><li><a href="resources.html#howto">How-to guides</a></li><li><a href="resources.html#case">Case studies</a></li></ul></div>
+        <div><h4>BlueThread Studio</h4><ul><li><a href="about.html#story">Why the name</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
       </div>
       <div class="foot-bottom"><span>© <span class="year">2026</span> BlueThread Studio. Built to help, not to hype.</span><span>Woven with a single thread of blue.</span></div>
     </div>
   </footer>
 
-  <script src="main.js?v=2"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>
