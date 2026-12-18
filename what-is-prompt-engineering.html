@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Is Prompt Engineering? How Humans Communicate With AI</title>
+  <meta name="description" content="What is prompt engineering? Learn how prompts guide AI models, why prompt engineering matters, where it is used, key techniques, and its limitations.">
+  <meta name="keywords" content="what is prompt engineering, prompt engineering, prompt engineering in AI, prompt engineering techniques, prompt engineering vs context engineering">
+  <meta name="author" content="Jewel Gepana">
+  <meta name="theme-color" content="#050B1A">
+  <meta property="og:title" content="What Is Prompt Engineering? Understanding How Humans Communicate With AI">
+  <meta property="og:description" content="What is prompt engineering? Learn how prompts guide AI models, why prompt engineering matters, where it is used, key techniques, and its limitations.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BlueThread Studio">
+  <meta property="og:url" content="https://bluethread-studio.vercel.app/what-is-prompt-engineering.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bluethread-studio.vercel.app/what-is-prompt-engineering.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"What Is Prompt Engineering? Understanding How Humans Communicate With AI","description":"What is prompt engineering? Learn how prompts guide AI models, why prompt engineering matters, where it is used, key techniques, and its limitations.","url":"https://bluethread-studio.vercel.app/what-is-prompt-engineering.html","mainEntityOfPage":"https://bluethread-studio.vercel.app/what-is-prompt-engineering.html","datePublished":"2026-12-19","dateModified":"2026-12-19","keywords":"what is prompt engineering, prompt engineering, prompt engineering in AI, prompt engineering techniques, prompt engineering vs context engineering","articleSection":"Blog","author":{"@type":"Person","name":"Jewel Gepana","url":"https://gepana-portfolio-seo.vercel.app/"},"publisher":{"@type":"Organization","name":"BlueThread Studio","url":"https://bluethread-studio.vercel.app/"},"inLanguage":"en"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is prompt engineering in simple terms?","acceptedAnswer":{"@type":"Answer","text":"Prompt engineering is the process of designing instructions or inputs that guide an AI model toward producing a desired response. It helps connect what a person wants with what an AI system is being asked to do."}},
+    {"@type":"Question","name":"Is prompt engineering a type of programming?","acceptedAnswer":{"@type":"Answer","text":"No. Everyday prompt engineering generally uses natural language rather than programming languages. However, advanced AI development may combine prompt design with software engineering, APIs, structured data, and automated evaluation."}},
+    {"@type":"Question","name":"Is prompt engineering only used with ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"No. Prompt engineering applies to many generative AI systems, including language models, image generators, coding assistants, and other AI-powered applications."}},
+    {"@type":"Question","name":"Does prompt engineering change how an AI model is trained?","acceptedAnswer":{"@type":"Answer","text":"No. Prompt engineering influences the inputs provided to a model during an interaction. It does not directly change the model's learned parameters or retrain the underlying system."}},
+    {"@type":"Question","name":"Is prompt engineering a career?","acceptedAnswer":{"@type":"Answer","text":"Yes. Prompt engineering has emerged as a specialized skill within the broader AI industry. However, job responsibilities and expectations vary. Some positions focus on prompt design and evaluation, while others combine prompting with software development, AI integration, and workflow automation."}},
+    {"@type":"Question","name":"What is the difference between prompt engineering and fine-tuning?","acceptedAnswer":{"@type":"Answer","text":"Prompt engineering changes the instructions and context provided to an AI model without modifying its learned parameters. Fine-tuning involves additional training that adjusts a model's parameters using a specific dataset. They serve different purposes and may be used together when developing specialized AI applications."}}
+  ]}
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="index.html" aria-label="BlueThread Studio home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D5BFF"/><stop offset="1" stop-color="#38D6FF"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="url(#lg)" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Blue<b>Thread</b> <i>Studio</i></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+        <a href="about.html">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="about.html#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>What is prompt engineering? Understanding how humans communicate with AI</h1>
+      <div class="meta"><span class="chip chip-cmp">blog</span><span class="chip">for beginners</span><span>11 min read</span></div>
+
+      <p>Artificial intelligence can write articles, answer questions, summarize documents, generate images, and assist with complex tasks. Yet, the results it produces often depend on something surprisingly simple: the instructions it receives.</p>
+      <p>These instructions are known as prompts, and the discipline of designing them is called prompt engineering.</p>
+      <p>As generative AI becomes part of everyday life, prompt engineering has become an important concept in understanding how humans interact with intelligent systems. It connects human intentions with the capabilities of AI models, influencing how they interpret requests and generate responses.</p>
+      <p>But what exactly happens when someone submits a prompt to an AI tool? And why has the way we communicate with machines become an important part of modern technology?</p>
+
+      <nav class="card toc" aria-label="On this page"><strong>On this page</strong>
+        <ol>
+          <li><a href="#what-is-prompt-engineering">What is prompt engineering in AI?</a></li>
+          <li><a href="#prompts-and-ai">Prompts and artificial intelligence</a></li>
+          <li><a href="#why-it-matters">Why does prompt engineering matter?</a></li>
+          <li><a href="#where-used">Where is prompt engineering used?</a></li>
+          <li><a href="#techniques">Types of prompt engineering techniques</a></li>
+          <li><a href="#context-engineering">Prompt engineering vs. context engineering</a></li>
+          <li><a href="#still-relevant">Is prompt engineering still relevant in 2026?</a></li>
+          <li><a href="#limitations">The limitations of prompt engineering</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="what-is-prompt-engineering">What is prompt engineering in AI?</h2>
+      <p class="def"><strong>Prompt engineering</strong> is the process of designing and refining inputs to guide an artificial intelligence model toward producing a desired response or output.</p>
+      <p>A prompt can be a simple question, a written instruction, a collection of information, or a combination of different inputs. Depending on the AI system, it may also contain images, audio, video, documents, or other forms of data.</p>
+      <p>In generative AI, prompts serve as the starting point for interaction between a user and an AI model.</p>
+      <p>For example, consider someone asking an AI assistant:</p>
+      <ul class="vs">
+        <li class="vs-plain"><span>Prompt A</span>"What is artificial intelligence?"</li>
+        <li class="vs-good"><span>Prompt B</span>"Explain artificial intelligence to a student with no technical background. Include examples of how it is used in everyday life."</li>
+      </ul>
+      <p>Both prompts discuss the same subject, but they communicate different expectations.</p>
+      <p>The first asks for a general explanation. The second provides additional context about the intended audience and the type of information expected.</p>
+      <p>This illustrates the central idea behind prompt engineering: the information provided to an AI model influences the response it generates.</p>
+      <p>According to OpenAI and Google Cloud documentation, prompt engineering involves designing and refining instructions to obtain outputs that better meet specific requirements.</p>
+      <p>It is not simply about asking questions. It is about understanding how the structure, context, and content of an input influence an AI system's response.</p>
+
+      <h2 id="prompts-and-ai">Understanding the relationship between prompts and artificial intelligence</h2>
+      <p>To understand why prompt engineering matters, it helps to examine how modern generative AI systems process information.</p>
+      <p>Many conversational AI tools, including ChatGPT, Claude, and Gemini, are powered by large language models (LLMs).</p>
+      <p>These models are trained on large datasets to recognize patterns in language and generate responses based on the information and context available to them.</p>
+      <p>Unlike traditional software that follows explicitly programmed instructions for every possible situation, language models can generate different responses to natural-language inputs.</p>
+      <p>A prompt provides the model with information about the task or interaction.</p>
+      <p>Consider a simple example:</p>
+      <p>A student asks an AI assistant to explain photosynthesis. The model receives the question and generates an explanation based on patterns learned during training and the context provided.</p>
+      <p>If the student specifies that the explanation should be appropriate for an elementary school audience, the model has additional information about the expected level of complexity.</p>
+      <p>The model has not suddenly acquired a new scientific capability. Instead, the additional instruction helps guide how its existing capabilities are applied.</p>
+      <div class="callout">This distinction is important. Prompt engineering does not retrain the underlying AI model or automatically expand its knowledge. It influences how the model responds within the capabilities and limitations of the system.</div>
+
+      <h2 id="why-it-matters">Why does prompt engineering matter?</h2>
+      <p>The growing importance of prompt engineering reflects a broader change in how people interact with technology.</p>
+      <p>For decades, using software often required navigating menus, selecting commands, or learning specific interfaces. Generative AI introduced another interaction model: people can communicate with software using ordinary language.</p>
+      <p>This makes technology more accessible, but natural-language interaction also introduces ambiguity.</p>
+      <p>A person may understand exactly what they mean when asking a question, while the AI system receives only the information included in the prompt and its available context.</p>
+      <p>Prompt engineering helps narrow the gap between what a person intends and what an AI model is asked to produce.</p>
+      <p>Its importance can be understood through several areas:</p>
+
+      <h3>1. More relevant AI responses</h3>
+      <p>AI models can generate responses across many subjects, but not every response will be relevant to a particular situation.</p>
+      <p>Additional context and instructions help define the intended subject, audience, and scope.</p>
+      <p>For example, an explanation of artificial intelligence for a university computer science class will differ from one intended for elementary students.</p>
+
+      <h3>2. More control over generated content</h3>
+      <p>Generative AI can produce different types of outputs, including written content, code, summaries, structured data, and visual media.</p>
+      <p>Prompt engineering helps communicate the expected form and purpose of these outputs.</p>
+      <p>This is particularly important when AI is used within business applications or software systems that require consistent output formats.</p>
+
+      <h3>3. More efficient human-AI interaction</h3>
+      <p>Clearer instructions can reduce misunderstandings and unnecessary exchanges between users and AI assistants.</p>
+      <p>In professional environments, this can make AI-assisted activities more manageable, particularly when tasks involve multiple requirements.</p>
+
+      <h3>4. Better integration into AI applications</h3>
+      <p>Prompt engineering is not limited to people chatting with AI assistants.</p>
+      <p>Developers also use prompts behind the scenes when building AI-powered applications. These instructions can define how an AI system responds to customer inquiries, processes information, or performs specific functions within a software product.</p>
+      <p>In this context, prompt engineering becomes part of application design rather than simply a way to communicate with a chatbot.</p>
+
+      <h2 id="where-used">Where is prompt engineering used?</h2>
+      <p>Prompt engineering has applications across different industries because generative AI can support a wide range of information-related tasks.</p>
+      <p>Its role varies depending on the technology, the task, and the people using it.</p>
+
+      <h3>Education</h3>
+      <p>In education, AI assistants can provide explanations, generate practice questions, summarize learning materials, and help students explore unfamiliar subjects.</p>
+      <p>For example, a student studying biology may use an AI assistant to understand cellular respiration. The response can be framed around the student's educational level and the specific concept being studied.</p>
+      <p>Teachers can also use AI-generated content as a starting point for lesson materials and classroom activities.</p>
+
+      <h3>Content creation and digital marketing</h3>
+      <p>Content creators and marketing professionals use generative AI to support brainstorming, content planning, research, and writing.</p>
+      <p>Prompt engineering helps define the intended audience, subject, brand voice, and content requirements.</p>
+      <p>For example, an AI-powered content application may use predefined instructions to generate different types of marketing materials while maintaining a consistent brand style.</p>
+
+      <h3>Customer service</h3>
+      <p>Many businesses use AI-powered assistants to respond to customer inquiries.</p>
+      <p>Behind these interactions, prompts can establish the assistant's role, available information, response guidelines, and circumstances in which a conversation should be transferred to a human representative.</p>
+      <p>This helps connect the language model with the specific responsibilities of the customer service application.</p>
+
+      <h3>Software development</h3>
+      <p>Developers use AI tools to assist with code generation, debugging, documentation, and technical explanations.</p>
+      <p>In software applications, prompt engineering can also influence how a language model interprets user requests and produces structured outputs that other components of the system can process.</p>
+
+      <h3>Business operations</h3>
+      <p>Businesses can incorporate AI into administrative tasks, document processing, information management, and internal support systems.</p>
+      <p>For example, an AI assistant connected to a company's knowledge base may help employees locate relevant information from internal documents.</p>
+      <p>The prompt provides instructions for how the model should interpret the request and use the available information.</p>
+      <p>These applications demonstrate that prompt engineering is relevant to both everyday AI use and more advanced software development.</p>
+
+      <h2 id="techniques">Different types of prompt engineering techniques</h2>
+      <p>Prompt engineering includes several techniques that influence how an AI model receives and interprets information.</p>
+      <p>These techniques are often discussed in AI development because different tasks may benefit from different prompting approaches.</p>
+
+      <h3>Zero-shot prompting</h3>
+      <p>Zero-shot prompting involves giving an AI model a task without providing specific examples of the expected response.</p>
+      <p>The model relies on its existing training and ability to interpret instructions.</p>
+      <p>For example, asking an AI assistant to classify a sentence as positive, negative, or neutral without showing sample classifications is a zero-shot task.</p>
+
+      <h3>Few-shot prompting</h3>
+      <p>Few-shot prompting provides examples within the prompt to demonstrate the expected pattern or output.</p>
+      <p>Rather than relying entirely on a written description, the model receives examples that illustrate the task.</p>
+      <p>This can be useful when a particular response structure, classification style, or formatting pattern is required.</p>
+
+      <h3>Role-based prompting</h3>
+      <p>Role-based prompting gives the AI a defined perspective or function.</p>
+      <p>For example, an AI assistant may be instructed to respond as a customer support representative, research assistant, or educational tutor.</p>
+      <p>The assigned role provides additional context about the expected response, although it does not give the model real-world qualifications or professional credentials.</p>
+
+      <h3>Structured prompting</h3>
+      <p>Structured prompting organizes instructions and supporting information into distinct sections.</p>
+      <p>This may include separating the task, background information, reference material, and output requirements.</p>
+      <p>Structured prompts are especially relevant when building more complex AI applications where instructions need to remain understandable and maintainable.</p>
+
+      <h3>Prompt chaining</h3>
+      <p>Prompt chaining connects multiple AI interactions, where the output of one prompt becomes the input for another.</p>
+      <p>For example, an AI system may first summarize a document, then extract key information from that summary, and finally organize the extracted information into a report.</p>
+      <p>This approach allows complex activities to be divided into smaller stages.</p>
+
+      <h2 id="context-engineering">Prompt engineering vs. context engineering</h2>
+      <p>Prompt engineering is closely related to another developing concept in AI: context engineering.</p>
+      <p>Although the two are connected, they are not interchangeable.</p>
+      <div class="pe-ce">
+        <div class="card"><span class="eyebrow">Prompt engineering</span><p>Focuses on the instructions and inputs provided to guide an AI model's response.</p></div>
+        <div class="card"><span class="eyebrow">Context engineering</span><p>Takes a broader view of the information made available to the model during an interaction.</p></div>
+      </div>
+      <p>This may include:</p>
+      <ul>
+        <li>System instructions and developer guidelines.</li>
+        <li>Previous conversation history.</li>
+        <li>Relevant documents and reference materials.</li>
+        <li>Information retrieved from external databases.</li>
+        <li>Outputs from connected tools and applications.</li>
+      </ul>
+      <p>For example, consider an AI assistant designed to answer questions about company policies.</p>
+      <p>Prompt engineering concerns the instructions that define how the assistant should respond. Context engineering also considers how the relevant company policies, documents, and supporting information are supplied to the model.</p>
+      <p>As AI applications become more sophisticated, managing the information available to a model becomes increasingly important.</p>
+
+      <h2 id="still-relevant">Is prompt engineering still relevant in 2026?</h2>
+      <p>As AI models become more capable, an important question emerges: will prompt engineering remain necessary?</p>
+      <p>Modern AI assistants can understand natural-language instructions, maintain conversational context, and perform increasingly complex tasks. This means users do not always need elaborate prompts to accomplish simple activities.</p>
+      <p>However, more capable models do not eliminate the need for clear communication.</p>
+      <p>Complex tasks still require relevant information, defined objectives, appropriate constraints, and reliable output evaluation.</p>
+      <p>This is particularly important in professional AI applications, where a misunderstanding or inconsistent response can affect business operations.</p>
+      <p>Another important development is the movement toward AI agents and automated workflows.</p>
+      <p>These systems can interact with tools, retrieve information, and perform multi-stage tasks. Their behaviour may depend on instructions, available context, connected services, and the logic governing their actions.</p>
+      <p>Prompt engineering therefore remains part of a larger field of AI application development.</p>
+      <p>Its role is evolving from simply improving chatbot responses toward helping define how AI systems behave within more complex environments.</p>
+
+      <h2 id="limitations">The limitations of prompt engineering</h2>
+      <p>Despite its usefulness, prompt engineering has limitations.</p>
+      <p>A well-designed prompt does not guarantee a correct or reliable response. AI models can still misunderstand information, generate inaccurate statements, or produce inconsistent results.</p>
+      <p>Several factors influence the outcome:</p>
+      <dl class="limits">
+        <div><dt>Model capabilities</dt><dd>Different AI models have different strengths, limitations, and ways of interpreting instructions.</dd></div>
+        <div><dt>Available information</dt><dd>A prompt cannot automatically provide knowledge that the model does not possess or access through connected resources.</dd></div>
+        <div><dt>Ambiguity</dt><dd>Instructions that allow multiple interpretations can lead to unexpected outputs.</dd></div>
+        <div><dt>Hallucinations</dt><dd>Generative AI may produce information that sounds convincing but is factually incorrect.</dd></div>
+        <div><dt>Context limitations</dt><dd>Models have limits on how much information they can process within a particular interaction.</dd></div>
+        <div><dt>Security risks</dt><dd>AI applications that process untrusted external content may be vulnerable to prompt injection, where malicious instructions attempt to manipulate the system's behaviour.</dd></div>
+      </dl>
+      <div class="callout callout-warn">These limitations explain why prompt engineering should not be treated as a substitute for reliable data, proper software design, security measures, and human oversight.</div>
+
+      <h2 id="faq">Frequently asked questions about prompt engineering</h2>
+      <div class="faq">
+        <details>
+          <summary>What is prompt engineering in simple terms?</summary>
+          <p>Prompt engineering is the process of designing instructions or inputs that guide an AI model toward producing a desired response. It helps connect what a person wants with what an AI system is being asked to do.</p>
+        </details>
+        <details>
+          <summary>Is prompt engineering a type of programming?</summary>
+          <p>No. Everyday prompt engineering generally uses natural language rather than programming languages. However, advanced AI development may combine prompt design with software engineering, APIs, structured data, and automated evaluation.</p>
+        </details>
+        <details>
+          <summary>Is prompt engineering only used with ChatGPT?</summary>
+          <p>No. Prompt engineering applies to many generative AI systems, including language models, image generators, coding assistants, and other AI-powered applications.</p>
+        </details>
+        <details>
+          <summary>Does prompt engineering change how an AI model is trained?</summary>
+          <p>No. Prompt engineering influences the inputs provided to a model during an interaction. It does not directly change the model's learned parameters or retrain the underlying system.</p>
+        </details>
+        <details>
+          <summary>Is prompt engineering a career?</summary>
+          <p>Yes. Prompt engineering has emerged as a specialized skill within the broader AI industry. However, job responsibilities and expectations vary. Some positions focus on prompt design and evaluation, while others combine prompting with software development, AI integration, and workflow automation.</p>
+        </details>
+        <details>
+          <summary>What is the difference between prompt engineering and fine-tuning?</summary>
+          <p>Prompt engineering changes the instructions and context provided to an AI model without modifying its learned parameters. Fine-tuning involves additional training that adjusts a model's parameters using a specific dataset.</p>
+          <p>They serve different purposes and may be used together when developing specialized AI applications.</p>
+        </details>
+      </div>
+
+      <h2 id="conclusion">Conclusion: prompt engineering is part of the future of human-AI interaction</h2>
+      <p>Prompt engineering represents an important shift in how people communicate with technology.</p>
+      <p>Instead of relying entirely on predefined commands and interfaces, users can now interact with sophisticated AI systems through natural language. The instructions they provide influence how these systems interpret tasks, process available information, and generate responses.</p>
+      <p>As artificial intelligence continues to develop, prompt engineering will remain connected to broader advancements in AI application design, context management, and workflow automation.</p>
+      <p>Understanding this concept is therefore about more than learning to communicate with a chatbot. It is about understanding one of the fundamental ways humans direct and interact with generative AI.</p>
+      <p class="signoff">At BlueThread, we explore the technology behind these developments and how artificial intelligence is changing the way people learn, work, and build.</p>
+
+      <div class="card next-up">
+        <div><span class="eyebrow">Next thread</span><p style="margin:6px 0 0">Ready to practise? Learn the 5-part prompt structure with real examples.</p></div>
+        <a class="btn btn-primary" href="how-to-write-better-ai-prompts.html">Read the prompt guide</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="#2D5BFF" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="#38D6FF" stroke-width="2.2" stroke-linecap="round"/></svg><span>Blue<b>Thread</b> <i>Studio</i></span></a>
+          <p>Practical AI tutorials, how-to guides, and case studies for jobs, creators, and small businesses.</p>
+        </div>
+        <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="resources.html">Resources</a></li><li><a href="about.html">About</a></li></ul></div>
+        <div><h4>Resources</h4><ul><li><a href="resources.html#blog">Blog</a></li><li><a href="resources.html#tutorial">Tutorials</a></li><li><a href="resources.html#howto">How-to guides</a></li><li><a href="resources.html#case">Case studies</a></li></ul></div>
+        <div><h4>BlueThread Studio</h4><ul><li><a href="about.html#story">Why the name</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="foot-bottom"><span>© <span class="year">2026</span> BlueThread Studio. Built to help, not to hype.</span><span>Woven with a single thread of blue.</span></div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=7"></script>
+</body>
+</html>
