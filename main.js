@@ -24,6 +24,7 @@
     ]
   };
 
+  /* @posts-start (shared with build-posts.js: keep plain data + pure functions here) */
   // type: blog | tutorial | howto | case. Optional also: ['blog'] lists a post under more filters. Add new posts at the TOP (newest first).
   var POSTS = [
     { type: 'blog', aud: 'beginners', title: 'What is prompt engineering? How humans communicate with AI', text: 'How prompts guide AI models, where prompt engineering is used, the main techniques, and its limits.', read: '10 min', href: 'what-is-prompt-engineering.html' },
@@ -40,6 +41,23 @@
   var TYPE_LABEL = { blog: 'blog', tutorial: 'tutorial', howto: 'how-to guide', case: 'case study' };
   var TYPE_CHIP = { blog: 'chip-cmp', tutorial: 'chip-tut', howto: 'chip-flow', case: 'chip-case' };
   var AUD_LABEL = { jobs: 'for your job', creators: 'for creators', business: 'for small business', beginners: 'for beginners' };
+  function art(type, n) { // small generated cover per post: woven threads
+    var hue = { blog: '#8B7CFF', tutorial: '#4C7BFF', howto: '#3BE3A5', case: '#38D6FF' }[type] || '#4C7BFF';
+    var y1 = 30 + (n * 17) % 50, y2 = 60 + (n * 29) % 40;
+    return '<svg viewBox="0 0 300 128" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M-10 ' + y1 + ' C 80 ' + (y1 + 60) + ', 160 ' + (y2 - 50) + ', 310 ' + y2 + '" stroke="' + hue + '" stroke-width="3" fill="none"/>' +
+      '<path d="M-10 ' + (y2 + 20) + ' C 90 ' + (y2 - 40) + ', 200 ' + (y1 + 70) + ', 310 ' + (y1 + 10) + '" stroke="#2D5BFF" stroke-opacity=".55" stroke-width="2" fill="none"/>' +
+      '<path d="M-10 ' + (y1 + 40) + ' C 100 ' + (y1 + 10) + ', 190 ' + (y2 + 30) + ', 310 ' + (y2 - 20) + '" stroke="#EAF1FF" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="3 7" fill="none"/></svg>';
+  }
+  function cardHTML(p, n) {
+    var inner = '<div class="post-art">' + art(p.type, n + p.title.length) + '</div>' +
+      '<div><span class="chip ' + TYPE_CHIP[p.type] + '">' + TYPE_LABEL[p.type] + '</span> <span class="chip">' + AUD_LABEL[p.aud] + '</span></div>' +
+      '<h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
+      '<div class="post-meta"><span>' + esc(p.read) + ' read</span><span' + (p.soon ? ' class="soon">Coming soon' : '>Read →') + '</span></div>';
+    return p.soon ? '<article class="card post is-soon" aria-label="' + esc(p.title) + ' (coming soon)">' + inner + '</article>'
+      : '<a class="card post" href="' + esc(p.href) + '">' + inner + '</a>';
+  }
+  /* @posts-end */
 
   /* ---------- nav menu ---------- */
   var mb = $('.menu-btn'), nl = $('#nav-links');
@@ -98,14 +116,6 @@
 
   /* ---------- posts ---------- */
   var postsBox = $('#posts');
-  function art(type, n) { // small generated cover per post: woven threads
-    var hue = { blog: '#8B7CFF', tutorial: '#4C7BFF', howto: '#3BE3A5', case: '#38D6FF' }[type] || '#4C7BFF';
-    var y1 = 30 + (n * 17) % 50, y2 = 60 + (n * 29) % 40;
-    return '<svg viewBox="0 0 300 128" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="M-10 ' + y1 + ' C 80 ' + (y1 + 60) + ', 160 ' + (y2 - 50) + ', 310 ' + y2 + '" stroke="' + hue + '" stroke-width="3" fill="none"/>' +
-      '<path d="M-10 ' + (y2 + 20) + ' C 90 ' + (y2 - 40) + ', 200 ' + (y1 + 70) + ', 310 ' + (y1 + 10) + '" stroke="#2D5BFF" stroke-opacity=".55" stroke-width="2" fill="none"/>' +
-      '<path d="M-10 ' + (y1 + 40) + ' C 100 ' + (y1 + 10) + ', 190 ' + (y2 + 30) + ', 310 ' + (y2 - 20) + '" stroke="#EAF1FF" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="3 7" fill="none"/></svg>';
-  }
   var LIMIT = postsBox && postsBox.dataset.limit ? +postsBox.dataset.limit : 0;
   var PLURAL = { all: ['resource', 'resources'], blog: ['blog post', 'blog posts'], tutorial: ['tutorial', 'tutorials'], howto: ['how-to guide', 'how-to guides'], case: ['case study', 'case studies'] };
   function showPosts(type) {
@@ -117,12 +127,7 @@
     var cnt = $('#post-count');
     if (cnt) cnt.textContent = list.length + ' ' + PLURAL[type][list.length === 1 ? 0 : 1];
     postsBox.innerHTML = list.length ? list.map(function (p, n) {
-      var inner = '<div class="post-art">' + art(p.type, n + p.title.length) + '</div>' +
-        '<div><span class="chip ' + TYPE_CHIP[p.type] + '">' + TYPE_LABEL[p.type] + '</span> <span class="chip">' + AUD_LABEL[p.aud] + '</span></div>' +
-        '<h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
-        '<div class="post-meta"><span>' + esc(p.read) + ' read</span><span' + (p.soon ? ' class="soon">Coming soon' : '>Read →') + '</span></div>';
-      return p.soon ? '<article class="card post is-soon" aria-label="' + esc(p.title) + ' (coming soon)">' + inner + '</article>'
-        : '<a class="card post" href="' + esc(p.href) + '">' + inner + '</a>';
+      return cardHTML(p, n);
     }).join('') : '<p class="empty">Nothing here yet. New threads every week.</p>';
   }
   $$('#post-filters button').forEach(function (b) {
