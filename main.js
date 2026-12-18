@@ -26,7 +26,7 @@
 
   // type: blog | tutorial | howto | case. Optional also: ['blog'] lists a post under more filters. Add new posts at the TOP (newest first).
   var POSTS = [
-    { type: 'blog', aud: 'beginners', title: 'What is prompt engineering? How humans communicate with AI', text: 'How prompts guide AI models, where prompt engineering is used, the main techniques, and its limits.', read: '11 min', href: 'what-is-prompt-engineering.html' },
+    { type: 'blog', aud: 'beginners', title: 'What is prompt engineering? How humans communicate with AI', text: 'How prompts guide AI models, where prompt engineering is used, the main techniques, and its limits.', read: '10 min', href: 'what-is-prompt-engineering.html' },
     { type: 'howto', aud: 'beginners', title: 'How to write better AI prompts: a beginner’s guide', text: 'Turn vague questions into clear, structured instructions, with a 5-part prompt structure and real examples.', read: '10 min', href: 'how-to-write-better-ai-prompts.html', also: ['blog'] },
     { type: 'tutorial', aud: 'business', title: 'Turn a messy inbox into a 15-minute daily routine', text: 'A simple AI-assisted system to sort, draft, and clear your inbox every morning.', read: '8 min', href: 'ai-inbox-routine.html' },
     { type: 'blog', aud: 'business', title: 'Chat assistants compared for small business writing', text: 'We give each assistant the same 5 real business writing tasks and score the results.', read: '12 min', soon: true },
