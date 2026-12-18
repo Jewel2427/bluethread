@@ -1,4 +1,4 @@
-/* BlueThread Studio: menu, audience tabs, resources list, copy buttons, reveal. */
+/* BlueThread Studio: menu, audience tabs, resources list, copy buttons, contact form, reveal. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -145,6 +145,25 @@
   function fallback(text) {
     var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
     document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (err) { /* ignore */ } t.remove();
+  }
+
+  /* ---------- Contact us: hand the message to Gmail, WhatsApp, or the visitor's email app ---------- */
+  var cf = $('#composeForm');
+  if (cf) {
+    var TO_EMAIL = 'jewel.gepana@gmail.com', TO_WA = '639760418879';
+    var subj = $('#composeSubject'), body = $('#composeMessage'), err = $('#composeError');
+    var send = function (how) {
+      var m = body.value.trim(), s = subj.value.trim() || 'Project inquiry';
+      if (!m) { err.textContent = 'Write a short message first.'; err.hidden = false; body.setAttribute('aria-invalid', 'true'); body.focus(); return; }
+      var es = encodeURIComponent(s), em = encodeURIComponent(m);
+      if (how === 'mail') { location.href = 'mailto:' + TO_EMAIL + '?subject=' + es + '&body=' + em; return; }
+      var url = how === 'whatsapp' ? 'https://wa.me/' + TO_WA + '?text=' + encodeURIComponent(s + '\n\n' + m)
+        : 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO_EMAIL) + '&su=' + es + '&body=' + em;
+      window.open(url, '_blank', 'noopener');
+    };
+    cf.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); err.hidden = true; });
+    cf.addEventListener('submit', function (e) { e.preventDefault(); send('gmail'); });
+    $$('[data-send]', cf).forEach(function (b) { b.addEventListener('click', function () { send(b.dataset.send); }); });
   }
 
   /* ---------- reveal on scroll ---------- */

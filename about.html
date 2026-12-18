@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -85,21 +85,48 @@
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
-    <section class="sec" id="contact" style="padding-top:0">
+    <!-- ===== Ad ===== -->
+    <section class="ad-slot" aria-label="Advertisement">
       <div class="wrap">
-        <div class="card contact reveal">
-          <div>
-            <span class="eyebrow">Contact</span>
+        <a class="ad reveal" href="https://gepana-portfolio-seo.vercel.app/" target="_blank" rel="noopener">
+          <span class="ad-tag">Ad</span>
+          <span class="ad-body"><strong>Need SEO or a WordPress website?</strong><span>Jewel Gepana &middot; On-Page SEO Specialist &amp; WordPress Developer</span></span>
+          <span class="ad-cta">Visit site <span aria-hidden="true">&#8599;</span></span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Contact us ===== -->
+    <section class="sec" id="contact">
+      <div class="wrap">
+        <div class="card contact-us reveal">
+          <div class="contact-intro">
+            <span class="eyebrow">Contact us</span>
             <h2>Let's build something together.</h2>
-            <p>Need help where to start? See my work and get in touch through my portfolio.</p>
+            <p>Questions about a tutorial, an idea for a guide, or a project you'd like help with? Write your message and send it the way that suits you.</p>
           </div>
-          <a class="contact-link" href="https://gepana-portfolio-seo.vercel.app/" target="_blank" rel="noopener">
-            <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-            <span class="contact-txt"><small>SEO portfolio</small><strong>gepana-portfolio-seo.vercel.app</strong></span>
-            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
-            <span class="sr-only">(opens in a new tab)</span>
-          </a>
+          <form class="compose" id="composeForm" novalidate>
+            <header class="compose-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span>New Message</span></header>
+            <div class="compose-row">
+              <span class="compose-label">To</span>
+              <span class="compose-to"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0E1D40" stroke="#2D5BFF" stroke-width="1.5"/><path d="M8 10c5 0 5 6 10 6s5-6 6-6M8 16c5 0 5 6 10 6s5-6 6-6" fill="none" stroke="#38D6FF" stroke-width="2.2" stroke-linecap="round"/></svg><span>jewel.gepana@gmail.com</span></span>
+            </div>
+            <label class="compose-row">
+              <span class="compose-label">Subject</span>
+              <input type="text" id="composeSubject" name="subject" placeholder="Project inquiry" autocomplete="off">
+            </label>
+            <label class="compose-body">
+              <span class="sr-only">Message</span>
+              <textarea id="composeMessage" name="message" rows="7" placeholder="Hi, I'd like to talk about..." required></textarea>
+            </label>
+            <p class="compose-error" id="composeError" role="alert" hidden></p>
+            <div class="compose-actions">
+              <button class="btn btn-primary" type="button" data-send="gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send with Gmail</button>
+              <button class="btn btn-ghost" type="button" data-send="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>WhatsApp</button>
+              <button class="compose-link" type="button" data-send="mail">Other email app</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -121,6 +148,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=3"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>

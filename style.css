@@ -312,3 +312,47 @@ tbody tr:hover { background: rgba(45, 91, 255, 0.06); }
 @media (max-width: 980px) { .kinds { grid-template-columns: 1fr 1fr; } .teaser-actions { justify-content: flex-start; } }
 @media (max-width: 760px) { .kinds { grid-template-columns: 1fr; } }
 
+/* ---------- About: ad banner + Contact us form ---------- */
+.ad-slot { padding: 8px 0 0; }
+.ad { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border: 1px dashed rgba(122, 150, 214, 0.35); border-radius: 14px; background: rgba(10, 21, 48, 0.55); color: var(--ink); transition: border-color .2s, background .2s; }
+.ad:hover { text-decoration: none; border-color: var(--cyan); background: rgba(14, 29, 64, 0.8); }
+.ad-tag { flex: none; padding: 2px 8px; border: 1px solid rgba(234, 241, 255, 0.35); border-radius: 5px; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.ad-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ad-body strong { font: 600 15px var(--display); }
+.ad-body span { font-size: 13px; color: var(--ink-3); }
+.ad-cta { flex: none; font-weight: 600; font-size: 14px; color: var(--cyan); white-space: nowrap; }
+
+.contact-us { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: start; padding: 40px 44px; }
+.contact-intro h2 { margin: 10px 0 12px; font: 700 clamp(26px, 3.4vw, 36px)/1.12 var(--display); letter-spacing: -.02em; }
+.contact-intro p { margin: 0; color: var(--ink-2); }
+.compose { border: 1px solid var(--line-strong); border-radius: 18px; background: rgba(5, 11, 26, 0.65); padding: 6px 22px 22px; }
+.compose-head { display: flex; align-items: center; gap: 10px; padding: 16px 0; font: 600 17px var(--display); border-bottom: 1px solid var(--line); }
+.compose-head svg, .compose-actions svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.compose-head svg { color: var(--cyan); }
+.compose-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.compose-label { flex: none; width: 70px; font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.compose-to { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 12px 4px 4px; border-radius: 999px; background: rgba(45, 91, 255, 0.16); font-size: 14px; overflow-wrap: anywhere; }
+.compose-to svg { width: 26px; height: 26px; flex: none; }
+.compose input, .compose textarea { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font: 15px var(--body); color: var(--ink); }
+.compose input::placeholder, .compose textarea::placeholder { color: var(--ink-3); }
+.compose-body { display: block; padding: 14px 0 4px; }
+.compose textarea { resize: vertical; min-height: 150px; line-height: 1.6; }
+.compose-row:focus-within, .compose-body:focus-within { border-color: var(--cyan); }
+.compose-error { margin: 6px 0 0; font-size: 13.5px; color: #FF9DB0; }
+.compose-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.compose-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+.compose-link { padding: 6px 4px; border: 0; background: none; cursor: pointer; font: 500 14px var(--body); color: #8FB3FF; text-decoration: underline; text-underline-offset: 3px; }
+.compose-link:hover { color: var(--cyan); }
+@media (max-width: 980px) { .contact-us { grid-template-columns: 1fr; padding: 28px; gap: 24px; } }
+@media (max-width: 760px) {
+  .contact-us { padding: 20px; }
+  .compose { padding: 4px 16px 16px; }
+  .compose-label { width: 50px; }
+  .compose-row { gap: 10px; }
+  .compose-to { padding: 4px 10px; font-size: 13.5px; white-space: nowrap; overflow-wrap: normal; }
+  .compose-to svg { display: none; }
+  .ad { flex-wrap: wrap; gap: 8px 12px; }
+  .ad-body { flex-basis: calc(100% - 60px); }
+  .ad-cta { margin-left: auto; }
+}
+
